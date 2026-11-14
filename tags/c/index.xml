@@ -7,13 +7,13 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>Detail</copyright>
-        <lastBuildDate>Mon, 26 Feb 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.detail.eu.org/tags/c/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 14 Nov 2026 18:23:29 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/tags/c/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>STM32 SPI</title>
         <link>https://blog.detail.eu.org/p/fd124b/</link>
         <pubDate>Mon, 26 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/fd124b/</guid>
-        <description>&lt;h2 id=&#34;spi简介&#34;&gt;SPI简介
+        <description>&lt;img src="https://blog.detail.eu.org/p/fd124b/cover.png" alt="Featured image of post STM32 SPI" /&gt;&lt;h2 id=&#34;spi简介&#34;&gt;SPI简介
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;SPI（Serial Peripheral Interface）是由Motorola公司开发的一种通用数据总线&lt;/li&gt;
 &lt;li&gt;四根通信线：SCK（Serial Clock）、MOSI（Master Output Slave Input）、MISO（Master Input Slave Output）、SS（Slave Select）&lt;/li&gt;
@@ -378,7 +378,7 @@ STM32F103C8T6 硬件SPI资源：SPI1、SPI2&lt;/p&gt;
         <pubDate>Tue, 20 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/094b50/</guid>
-        <description>&lt;h2 id=&#34;i2c简介&#34;&gt;I2C简介
+        <description>&lt;img src="https://blog.detail.eu.org/p/094b50/cover.png" alt="Featured image of post STM32 I2C" /&gt;&lt;h2 id=&#34;i2c简介&#34;&gt;I2C简介
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;I2C（Inter IC Bus）是由Philips公司开发的一种通用数据总线&lt;/li&gt;
 &lt;li&gt;两根通信线：SCL（Serial Clock）、SDA（Serial Data）&lt;/li&gt;
@@ -1143,7 +1143,7 @@ STM32F103C8T6 硬件I2C资源：I2C1、I2C2&lt;/p&gt;
         <pubDate>Sat, 17 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/173c10/</guid>
-        <description>&lt;h2 id=&#34;dma简介&#34;&gt;DMA简介
+        <description>&lt;img src="https://blog.detail.eu.org/p/173c10/cover.png" alt="Featured image of post STM32 DMA" /&gt;&lt;h2 id=&#34;dma简介&#34;&gt;DMA简介
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;DMA（Direct Memory Access）直接存储器存取&lt;/li&gt;
 &lt;li&gt;DMA可以提供外设和存储器或者存储器和存储器之间的高速数据传输，无须CPU干预，节省了CPU的资源&lt;/li&gt;
@@ -1567,7 +1567,7 @@ STM32F103C8T6 硬件I2C资源：I2C1、I2C2&lt;/p&gt;
         <pubDate>Sat, 17 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/e15d66/</guid>
-        <description>&lt;h2 id=&#34;通信接口&#34;&gt;通信接口
+        <description>&lt;img src="https://blog.detail.eu.org/p/e15d66/cover.png" alt="Featured image of post STM32 USART" /&gt;&lt;h2 id=&#34;通信接口&#34;&gt;通信接口
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;通信的目的：将一个设备的数据传送到另一个设备，扩展硬件系统&lt;/li&gt;
 &lt;li&gt;通信协议：制定通信的规则，通信双方按照协议规则进行数据收发&lt;/li&gt;
@@ -2128,7 +2128,7 @@ STM32F103C8T6 USART资源：USART1、USART2、USART3&lt;/p&gt;
         <pubDate>Fri, 16 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/b36238/</guid>
-        <description>&lt;h2 id=&#34;adc简介&#34;&gt;ADC简介
+        <description>&lt;img src="https://blog.detail.eu.org/p/b36238/cover.png" alt="Featured image of post STM32 ADC" /&gt;&lt;h2 id=&#34;adc简介&#34;&gt;ADC简介
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;ADC（Analog-Digital Converter）模拟-数字转换器&lt;/li&gt;
 &lt;li&gt;ADC可以将引脚上连续变化的模拟电压转换为内存中存储的数字变量，建立模拟电路到数字电路的桥梁&lt;/li&gt;
@@ -2754,7 +2754,7 @@ $$
         <pubDate>Mon, 05 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/88b59a/</guid>
-        <description>&lt;h2 id=&#34;tim简介&#34;&gt;TIM简介
+        <description>&lt;img src="https://blog.detail.eu.org/p/88b59a/cover.png" alt="Featured image of post STM32 TIM" /&gt;&lt;h2 id=&#34;tim简介&#34;&gt;TIM简介
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;TIM（Timer）定时器&lt;/li&gt;
 &lt;li&gt;定时器可以对输入的时钟进行计数，并在计数值达到设定值时触发中断&lt;/li&gt;
@@ -4105,7 +4105,7 @@ $$&lt;h3 id=&#34;主从触发&#34;&gt;主从触发
         <pubDate>Mon, 05 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/20f563/</guid>
-        <description>&lt;h2 id=&#34;stm32&#34;&gt;STM32
+        <description>&lt;img src="https://blog.detail.eu.org/p/20f563/cover.png" alt="Featured image of post STM32简介" /&gt;&lt;h2 id=&#34;stm32&#34;&gt;STM32
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;STM32是ST公司基于ARM Cortex-M内核开发的32位微控制器&lt;/li&gt;
 &lt;li&gt;STM32常应用在嵌入式领域，如智能车、无人机、机器人、无线通信、物联网、工业控制、娱乐电子产品等&lt;/li&gt;
@@ -4373,7 +4373,7 @@ $$&lt;h3 id=&#34;主从触发&#34;&gt;主从触发
         <pubDate>Fri, 02 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/fea1c0/</guid>
-        <description>&lt;h2 id=&#34;中断&#34;&gt;中断
+        <description>&lt;img src="https://blog.detail.eu.org/p/fea1c0/cover.png" alt="Featured image of post STM32 EXTI" /&gt;&lt;h2 id=&#34;中断&#34;&gt;中断
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;中断：在主程序运行过程中，出现了特定的中断触发条件（中断源），使得CPU暂停当前正在运行的程序，转而去处理中断程序，处理完成后又返回原来被暂停的位置继续运行&lt;/li&gt;
 &lt;li&gt;中断优先级：当有多个中断源同时申请中断时，CPU会根据中断源的轻重缓急进行裁决，优先响应更加紧急的中断源&lt;/li&gt;
@@ -4985,7 +4985,7 @@ $$&lt;h3 id=&#34;主从触发&#34;&gt;主从触发
         <pubDate>Wed, 31 Jan 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/7ad6f6/</guid>
-        <description>&lt;h2 id=&#34;gpio概述&#34;&gt;GPIO概述
+        <description>&lt;img src="https://blog.detail.eu.org/p/7ad6f6/cover.png" alt="Featured image of post STM32 GPIO" /&gt;&lt;h2 id=&#34;gpio概述&#34;&gt;GPIO概述
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;GPIO(General Purpose Input Output)通用输入输出口&lt;/li&gt;
 &lt;li&gt;可配置为8种输入输出模式&lt;/li&gt;

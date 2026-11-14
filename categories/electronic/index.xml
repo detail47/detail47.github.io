@@ -7,13 +7,13 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>Detail</copyright>
-        <lastBuildDate>Sun, 08 Dec 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.detail.eu.org/categories/electronic/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 14 Nov 2026 18:23:29 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/categories/electronic/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>Buck电路</title>
         <link>https://blog.detail.eu.org/p/6713df/</link>
         <pubDate>Sun, 08 Dec 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/6713df/</guid>
-        <description>&lt;h2 id=&#34;原理图&#34;&gt;原理图
+        <description>&lt;img src="https://blog.detail.eu.org/p/6713df/cover.png" alt="Featured image of post Buck电路" /&gt;&lt;h2 id=&#34;原理图&#34;&gt;原理图
 &lt;/h2&gt;&lt;p&gt;下图电路为异步Buck电路，将图中二极管更换为MOS管则为同步Buck电路。
 &lt;img src=&#34;https://blog.detail.eu.org/p/6713df/4a5af6ba4a316822a0a46f3d2780e96081dee22a.png&#34;
 	width=&#34;1246&#34;

@@ -7,13 +7,13 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>Detail</copyright>
-        <lastBuildDate>Wed, 18 Mar 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.detail.eu.org/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 14 Nov 2026 18:23:29 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>拉格朗日乘子法</title>
         <link>https://blog.detail.eu.org/p/ba2c58/</link>
         <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/ba2c58/</guid>
-        <description>&lt;h2 id=&#34;基本概念&#34;&gt;基本概念
+        <description>&lt;img src="https://blog.detail.eu.org/p/ba2c58/cover.png" alt="Featured image of post 拉格朗日乘子法" /&gt;&lt;h2 id=&#34;基本概念&#34;&gt;基本概念
 &lt;/h2&gt;&lt;p&gt;拉格朗日乘子法（Lagrange Multipliers）是一种寻找多元函数在一组约束下的极值的方法。通过引入拉格朗日乘子，可以将有$d$个变量与$k$个约束条件的最优化问题转化为具有$d+k$个变量的无约束优化问题。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
 &lt;h2 id=&#34;问题求解&#34;&gt;问题求解
 &lt;/h2&gt;&lt;h3 id=&#34;等式约束&#34;&gt;等式约束
@@ -434,7 +434,7 @@ $$&lt;h2 id=&#34;仿真&#34;&gt;仿真
         <pubDate>Wed, 04 Mar 2026 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/b2bed5/</guid>
-        <description>&lt;h2 id=&#34;基本原理&#34;&gt;基本原理
+        <description>&lt;img src="https://blog.detail.eu.org/p/b2bed5/cover.png" alt="Featured image of post IST" /&gt;&lt;h2 id=&#34;基本原理&#34;&gt;基本原理
 &lt;/h2&gt;&lt;p&gt;迭代软阈值（Iterative Soft Thresholding, IST）利用LASSO回归模型将问题表述为
 &lt;/p&gt;
 $$
@@ -456,6 +456,20 @@ $$
 	\end{align*}\right.
 $$&lt;/li&gt;
 &lt;/ol&gt;
+&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/b2bed5/soft-threshold.png&#34;
+	width=&#34;2400&#34;
+	height=&#34;1300&#34;
+	srcset=&#34;https://blog.detail.eu.org/p/b2bed5/soft-threshold_hu_45cefbf7646f433c.png 480w, https://blog.detail.eu.org/p/b2bed5/soft-threshold_hu_c9be12a9981f0530.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;软阈值函数示意：小值归零，超过阈值的分量向零收缩&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;184&#34;
+		data-flex-basis=&#34;443px&#34;
+	
+&gt;&lt;/p&gt;
 &lt;h2 id=&#34;推导过程&#34;&gt;推导过程
 &lt;/h2&gt;&lt;p&gt;IST的推导需要使用近端梯度下降（PGD）方法，可以将原问题修改为
 &lt;/p&gt;
@@ -571,7 +585,7 @@ $$&lt;p&gt;
         <pubDate>Wed, 04 Mar 2026 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/ac3f52/</guid>
-        <description>&lt;h2 id=&#34;基本原理&#34;&gt;基本原理
+        <description>&lt;img src="https://blog.detail.eu.org/p/ac3f52/cover.png" alt="Featured image of post PGD" /&gt;&lt;h2 id=&#34;基本原理&#34;&gt;基本原理
 &lt;/h2&gt;&lt;p&gt;近端梯度下降（Proximal Gradient Descent）是梯度下降方法的一种，其适用于目标函数存在不可微部分的凸优化问题。问题描述为
 &lt;/p&gt;
 $$
@@ -591,7 +605,21 @@ $$
 	&amp;\mathbf z^{(k)}=\mathbf x^{(k)}-t_k\nabla g(\mathbf x^{(k)}) \\
 	&amp;\mathbf x^{(k+1)}=\text{prox}_{h,t_k}(\mathbf z^{(k)})
 	\end{align*}
-$$&lt;h3 id=&#34;证明&#34;&gt;证明
+$$&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/ac3f52/proximal-step.png&#34;
+	width=&#34;2400&#34;
+	height=&#34;1300&#34;
+	srcset=&#34;https://blog.detail.eu.org/p/ac3f52/proximal-step_hu_59d2ed7440a2c2be.png 480w, https://blog.detail.eu.org/p/ac3f52/proximal-step_hu_68ffdb30c33e6f1a.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;近端梯度下降迭代示意：梯度更新后执行近端映射&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;184&#34;
+		data-flex-basis=&#34;443px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;h3 id=&#34;证明&#34;&gt;证明
 &lt;/h3&gt;&lt;p&gt;对$g(\mathbf x)$在$\mathbf x^{(k)}$处做二阶泰勒展开，令$L=\nabla^2g(\mathbf x)=\frac1t$
 &lt;/p&gt;
 $$
@@ -632,7 +660,7 @@ $$</description>
         <pubDate>Tue, 10 Feb 2026 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/146a5f/</guid>
-        <description>&lt;h2 id=&#34;基本原理&#34;&gt;基本原理
+        <description>&lt;img src="https://blog.detail.eu.org/p/146a5f/cover.png" alt="Featured image of post IHT" /&gt;&lt;h2 id=&#34;基本原理&#34;&gt;基本原理
 &lt;/h2&gt;&lt;p&gt;迭代硬阈值算法（Iterative Hard Thresholding, IHT），在提出时称M-Sparse Algorithm。$M$稀疏问题可以表示为
 &lt;/p&gt;
 $$
@@ -653,7 +681,21 @@ $$
 			y_i\quad \lvert y_i\rvert\ge\lambda^{0.5}_M(\mathbf y)
 		\end{align}
 	\right..
-$$&lt;h2 id=&#34;推导过程&#34;&gt;推导过程
+$$&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/146a5f/hard-threshold.png&#34;
+	width=&#34;2400&#34;
+	height=&#34;1400&#34;
+	srcset=&#34;https://blog.detail.eu.org/p/146a5f/hard-threshold_hu_28170d0777307675.png 480w, https://blog.detail.eu.org/p/146a5f/hard-threshold_hu_f08ca8cf9fa36efe.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;硬阈值示意：示例 M = 3，保留幅值最大的三项并将其余项置零&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;171&#34;
+		data-flex-basis=&#34;411px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;h2 id=&#34;推导过程&#34;&gt;推导过程
 &lt;/h2&gt;&lt;h3 id=&#34;替代目标函数surrogate-objective-function&#34;&gt;替代目标函数（Surrogate Objective Function）
 &lt;/h3&gt;$$
 	C_M^S(\mathbf{y,z})=\lVert \mathbf{x-\Phi y} \rVert_2^2 - \lVert \mathbf{\Phi y-\Phi z} \rVert_2^2 + \lVert \mathbf{y-z} \rVert_2^2 \qquad \lVert\mathbf\Phi\rVert_2\lt1,
@@ -1937,7 +1979,7 @@ $$&lt;p&gt;典型的算法有$L_{1/2}$阈值迭代算法和$L_{2/3}$阈值迭代
         <pubDate>Sun, 31 Aug 2025 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/1a104a/</guid>
-        <description>&lt;h1 id=&#34;联通校园网自动登陆的方法&#34;&gt;联通校园网自动登陆的方法
+        <description>&lt;img src="https://blog.detail.eu.org/p/1a104a/cover.png" alt="Featured image of post 联通校园网自动登陆" /&gt;&lt;h1 id=&#34;联通校园网自动登陆的方法&#34;&gt;联通校园网自动登陆的方法
 &lt;/h1&gt;&lt;h2 id=&#34;获取自动登陆脚本&#34;&gt;获取自动登陆脚本
 &lt;/h2&gt;&lt;ol&gt;
 &lt;li&gt;新建一个文件夹用于存放脚本&lt;em&gt;C:/AutoJobs&lt;/em&gt;&lt;/li&gt;
@@ -1968,6 +2010,20 @@ $$&lt;p&gt;典型的算法有$L_{1/2}$阈值迭代算法和$L_{2/3}$阈值迭代
 &lt;li&gt;选择&lt;strong&gt;操作&lt;/strong&gt;选项卡，点击&lt;strong&gt;新建&lt;/strong&gt;。在打开的窗口中&lt;strong&gt;操作&lt;/strong&gt;选择&lt;strong&gt;启动程序&lt;/strong&gt;。在设置中，&lt;strong&gt;程序或脚本&lt;/strong&gt;填入&lt;strong&gt;pythonw程序&lt;/strong&gt;路径（&lt;em&gt;C:/Users/[YourUserName]/AppData/Local/Programs/Python/Python311/pythonw.exe&lt;/em&gt;，[YourUserName]替换为你的用户名，python311替换为你的python版本），&lt;strong&gt;添加参数&lt;/strong&gt;填入*-u autoAuth.pyw 密码[未配置默认密码时]*，&lt;strong&gt;起始于&lt;/strong&gt;填入&lt;strong&gt;autoAuth脚本&lt;/strong&gt;所在目录（&lt;em&gt;C:/AutoJobs&lt;/em&gt;）&lt;/li&gt;
 &lt;li&gt;选择&lt;strong&gt;条件&lt;/strong&gt;选项卡，在电源中&lt;u&gt;取消&lt;/u&gt;勾选&lt;strong&gt;只有计算机使用交流电源时才启动此任务&lt;/strong&gt;&lt;/li&gt;
 &lt;/ol&gt;
+&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/1a104a/authentication-flow.png&#34;
+	width=&#34;2400&#34;
+	height=&#34;1440&#34;
+	srcset=&#34;https://blog.detail.eu.org/p/1a104a/authentication-flow_hu_47e399dd83f891cb.png 480w, https://blog.detail.eu.org/p/1a104a/authentication-flow_hu_b1ffb8aa3a25c919.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;校园网自动认证流程示意：任务触发、运行脚本、检测网络、获取参数和提交认证&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;166&#34;
+		data-flex-basis=&#34;400px&#34;
+	
+&gt;&lt;/p&gt;
 &lt;h2 id=&#34;故障排查&#34;&gt;故障排查
 &lt;/h2&gt;&lt;h3 id=&#34;错误代码任务计划管理器的上次运行结果&#34;&gt;错误代码（任务计划管理器的上次运行结果）
 &lt;/h3&gt;&lt;ul&gt;
@@ -2555,7 +2611,7 @@ $$</description>
         <pubDate>Sat, 17 May 2025 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/7465b9/</guid>
-        <description>&lt;h2 id=&#34;背景&#34;&gt;背景
+        <description>&lt;img src="https://blog.detail.eu.org/p/7465b9/cover.png" alt="Featured image of post 极化码" /&gt;&lt;h2 id=&#34;背景&#34;&gt;背景
 &lt;/h2&gt;&lt;p&gt;1948年，Claude Shannon在《通信的数学理论》中提出了香农定理，指出了在一个有噪信道中，只要信息的传输速率低于信道容量，总可以找到一种编码方式使得当编码序列足够长时信息实现无差错传输。&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt; 香农定理宣告了在噪声环境下可靠通信的可能性，但是也留下了巨大的挑战，因为他并没有给出这种编码的具体实现方式。为此，在今后的长达半世纪的时间里，无数科学家前仆后继，对此开展大量研究，形成了从汉明码到极化码的突破。信道编码的目的是提高信号传输的可靠性。信道编码的基本原理是在信号码元序列中增加监督码元，并利用监督码元去发现或纠正传输中发生的错误。&lt;sup id=&#34;fnref:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; 在香农定理理论框架的推动下，信道编码的技术经历了多次重要的突破。
 早期的信道编码采用代数的编码方式，如汉明码等，引入奇偶校验的概念，通过构造多项式来实现差错控制。后来引入了概率论工具，Wozencraft、Viterbi提出了最大似然译码，使卷积码在通信系统中得到广泛应用。&lt;sup id=&#34;fnref1:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt;但由于译码复杂度呈指数级增长，在实际应用中，这一译码方式受限于设备性能。
 20世纪90年代，信道编码技术再次迎来重大突破。Claude Berrou提出了Turbo码。通过递归系统卷积码编码器和交织器，配合迭代译码算法，使信道编码效率接近香农极限，并且由于引入了交织器，译码的复杂度仅呈线性增长。&lt;sup id=&#34;fnref2:2&#34;&gt;&lt;a href=&#34;#fn:2&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;2&lt;/a&gt;&lt;/sup&gt; Turbo码的提出开创了信道编码的革命性时代，成为3G/4G移动通信的核心技术，推动了现代移动通信的发展。Turbo码的强大不言而喻，但是它存在的译码复杂度高、时延大、存在错误平层、短码性能不佳、对硬件资源要求高等问题，难以满足现代5G要求的低时延，高可靠性，使得它在5G网络中不能得到广泛应用。&lt;sup id=&#34;fnref:3&#34;&gt;&lt;a href=&#34;#fn:3&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;3&lt;/a&gt;&lt;/sup&gt;
@@ -2625,7 +2681,21 @@ $$&lt;p&gt;
 &lt;/p&gt;
 $$
 	W_N(y^N_1|u^N_1)=W^N(y^N_1|u^N_1G_N)
-$$&lt;h4 id=&#34;信道分裂&#34;&gt;信道分裂
+$$&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/7465b9/polar-encoder.png&#34;
+	width=&#34;2400&#34;
+	height=&#34;1240&#34;
+	srcset=&#34;https://blog.detail.eu.org/p/7465b9/polar-encoder_hu_1d3774e6cc997bbd.png 480w, https://blog.detail.eu.org/p/7465b9/polar-encoder_hu_b36d8f47c82cb185.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;极化码二比特编码单元示意：x₁ = u₁ ⊕ u₂，x₂ = u₂&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;193&#34;
+		data-flex-basis=&#34;464px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;h4 id=&#34;信道分裂&#34;&gt;信道分裂
 &lt;/h4&gt;&lt;p&gt;信道分裂是将组合信道$W_N:X_N\to Y_N$分裂为N个二进制信道$W^{(i)}_N:X\to Y^N\times X^{i-1}$：
 &lt;/p&gt;
 $$
@@ -2769,7 +2839,7 @@ $$&lt;p&gt;
         <pubDate>Sun, 08 Dec 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/6713df/</guid>
-        <description>&lt;h2 id=&#34;原理图&#34;&gt;原理图
+        <description>&lt;img src="https://blog.detail.eu.org/p/6713df/cover.png" alt="Featured image of post Buck电路" /&gt;&lt;h2 id=&#34;原理图&#34;&gt;原理图
 &lt;/h2&gt;&lt;p&gt;下图电路为异步Buck电路，将图中二极管更换为MOS管则为同步Buck电路。
 &lt;img src=&#34;https://blog.detail.eu.org/p/6713df/4a5af6ba4a316822a0a46f3d2780e96081dee22a.png&#34;
 	width=&#34;1246&#34;
@@ -2975,7 +3045,7 @@ $$&lt;h2 id=&#34;ziegler-nichols方法&#34;&gt;Ziegler-Nichols方法
         <pubDate>Mon, 26 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/fd124b/</guid>
-        <description>&lt;h2 id=&#34;spi简介&#34;&gt;SPI简介
+        <description>&lt;img src="https://blog.detail.eu.org/p/fd124b/cover.png" alt="Featured image of post STM32 SPI" /&gt;&lt;h2 id=&#34;spi简介&#34;&gt;SPI简介
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;SPI（Serial Peripheral Interface）是由Motorola公司开发的一种通用数据总线&lt;/li&gt;
 &lt;li&gt;四根通信线：SCK（Serial Clock）、MOSI（Master Output Slave Input）、MISO（Master Input Slave Output）、SS（Slave Select）&lt;/li&gt;
@@ -3340,7 +3410,7 @@ STM32F103C8T6 硬件SPI资源：SPI1、SPI2&lt;/p&gt;
         <pubDate>Thu, 22 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/bf5f6c/</guid>
-        <description>&lt;h1 id=&#34;markdown示例&#34;&gt;Markdown示例
+        <description>&lt;img src="https://blog.detail.eu.org/p/bf5f6c/cover.png" alt="Featured image of post Markdown示例" /&gt;&lt;h1 id=&#34;markdown示例&#34;&gt;Markdown示例
 &lt;/h1&gt;&lt;h2 id=&#34;标题&#34;&gt;标题
 &lt;/h2&gt;&lt;h3 id=&#34;三级标题&#34;&gt;三级标题
 &lt;/h3&gt;&lt;h4 id=&#34;四级标题&#34;&gt;四级标题
@@ -3459,16 +3529,20 @@ $$&lt;h2 id=&#34;表格&#34;&gt;表格
 &lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.bilibili.com/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;https://www.bilibili.com/&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id=&#34;图片&#34;&gt;图片
-&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://s2.loli.net/2024/02/05/whiEfMImzjCtDus.png&#34;
-	
-	
-	
+&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/bf5f6c/markdown-example.png&#34;
+	width=&#34;2400&#34;
+	height=&#34;1240&#34;
+	srcset=&#34;https://blog.detail.eu.org/p/bf5f6c/markdown-example_hu_e99b5459c4076e57.png 480w, https://blog.detail.eu.org/p/bf5f6c/markdown-example_hu_8e996853af612041.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
-		alt=&#34;这是一张图片&#34;
+		alt=&#34;Markdown 图片示例：标题、列表、加粗文字与行内代码&#34;
 	
 	
-&gt;)&lt;/p&gt;
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;193&#34;
+		data-flex-basis=&#34;464px&#34;
+	
+&gt;&lt;/p&gt;
 &lt;h2 id=&#34;行内格式&#34;&gt;行内格式
 &lt;/h2&gt;&lt;p&gt;&lt;em&gt;斜体&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;加粗&lt;/strong&gt;&lt;/p&gt;
@@ -3522,7 +3596,7 @@ $$&lt;h2 id=&#34;表格&#34;&gt;表格
         <pubDate>Tue, 20 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/094b50/</guid>
-        <description>&lt;h2 id=&#34;i2c简介&#34;&gt;I2C简介
+        <description>&lt;img src="https://blog.detail.eu.org/p/094b50/cover.png" alt="Featured image of post STM32 I2C" /&gt;&lt;h2 id=&#34;i2c简介&#34;&gt;I2C简介
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;I2C（Inter IC Bus）是由Philips公司开发的一种通用数据总线&lt;/li&gt;
 &lt;li&gt;两根通信线：SCL（Serial Clock）、SDA（Serial Data）&lt;/li&gt;
@@ -4287,7 +4361,7 @@ STM32F103C8T6 硬件I2C资源：I2C1、I2C2&lt;/p&gt;
         <pubDate>Sat, 17 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/173c10/</guid>
-        <description>&lt;h2 id=&#34;dma简介&#34;&gt;DMA简介
+        <description>&lt;img src="https://blog.detail.eu.org/p/173c10/cover.png" alt="Featured image of post STM32 DMA" /&gt;&lt;h2 id=&#34;dma简介&#34;&gt;DMA简介
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;DMA（Direct Memory Access）直接存储器存取&lt;/li&gt;
 &lt;li&gt;DMA可以提供外设和存储器或者存储器和存储器之间的高速数据传输，无须CPU干预，节省了CPU的资源&lt;/li&gt;
@@ -4711,7 +4785,7 @@ STM32F103C8T6 硬件I2C资源：I2C1、I2C2&lt;/p&gt;
         <pubDate>Sat, 17 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/e15d66/</guid>
-        <description>&lt;h2 id=&#34;通信接口&#34;&gt;通信接口
+        <description>&lt;img src="https://blog.detail.eu.org/p/e15d66/cover.png" alt="Featured image of post STM32 USART" /&gt;&lt;h2 id=&#34;通信接口&#34;&gt;通信接口
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;通信的目的：将一个设备的数据传送到另一个设备，扩展硬件系统&lt;/li&gt;
 &lt;li&gt;通信协议：制定通信的规则，通信双方按照协议规则进行数据收发&lt;/li&gt;
@@ -5272,7 +5346,7 @@ STM32F103C8T6 USART资源：USART1、USART2、USART3&lt;/p&gt;
         <pubDate>Fri, 16 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/b36238/</guid>
-        <description>&lt;h2 id=&#34;adc简介&#34;&gt;ADC简介
+        <description>&lt;img src="https://blog.detail.eu.org/p/b36238/cover.png" alt="Featured image of post STM32 ADC" /&gt;&lt;h2 id=&#34;adc简介&#34;&gt;ADC简介
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;ADC（Analog-Digital Converter）模拟-数字转换器&lt;/li&gt;
 &lt;li&gt;ADC可以将引脚上连续变化的模拟电压转换为内存中存储的数字变量，建立模拟电路到数字电路的桥梁&lt;/li&gt;
@@ -5898,7 +5972,7 @@ $$
         <pubDate>Mon, 05 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/88b59a/</guid>
-        <description>&lt;h2 id=&#34;tim简介&#34;&gt;TIM简介
+        <description>&lt;img src="https://blog.detail.eu.org/p/88b59a/cover.png" alt="Featured image of post STM32 TIM" /&gt;&lt;h2 id=&#34;tim简介&#34;&gt;TIM简介
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;TIM（Timer）定时器&lt;/li&gt;
 &lt;li&gt;定时器可以对输入的时钟进行计数，并在计数值达到设定值时触发中断&lt;/li&gt;
@@ -7249,7 +7323,7 @@ $$&lt;h3 id=&#34;主从触发&#34;&gt;主从触发
         <pubDate>Mon, 05 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/20f563/</guid>
-        <description>&lt;h2 id=&#34;stm32&#34;&gt;STM32
+        <description>&lt;img src="https://blog.detail.eu.org/p/20f563/cover.png" alt="Featured image of post STM32简介" /&gt;&lt;h2 id=&#34;stm32&#34;&gt;STM32
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;STM32是ST公司基于ARM Cortex-M内核开发的32位微控制器&lt;/li&gt;
 &lt;li&gt;STM32常应用在嵌入式领域，如智能车、无人机、机器人、无线通信、物联网、工业控制、娱乐电子产品等&lt;/li&gt;
@@ -7517,7 +7591,7 @@ $$&lt;h3 id=&#34;主从触发&#34;&gt;主从触发
         <pubDate>Fri, 02 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/fea1c0/</guid>
-        <description>&lt;h2 id=&#34;中断&#34;&gt;中断
+        <description>&lt;img src="https://blog.detail.eu.org/p/fea1c0/cover.png" alt="Featured image of post STM32 EXTI" /&gt;&lt;h2 id=&#34;中断&#34;&gt;中断
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;中断：在主程序运行过程中，出现了特定的中断触发条件（中断源），使得CPU暂停当前正在运行的程序，转而去处理中断程序，处理完成后又返回原来被暂停的位置继续运行&lt;/li&gt;
 &lt;li&gt;中断优先级：当有多个中断源同时申请中断时，CPU会根据中断源的轻重缓急进行裁决，优先响应更加紧急的中断源&lt;/li&gt;
@@ -8129,7 +8203,7 @@ $$&lt;h3 id=&#34;主从触发&#34;&gt;主从触发
         <pubDate>Wed, 31 Jan 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/7ad6f6/</guid>
-        <description>&lt;h2 id=&#34;gpio概述&#34;&gt;GPIO概述
+        <description>&lt;img src="https://blog.detail.eu.org/p/7ad6f6/cover.png" alt="Featured image of post STM32 GPIO" /&gt;&lt;h2 id=&#34;gpio概述&#34;&gt;GPIO概述
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;GPIO(General Purpose Input Output)通用输入输出口&lt;/li&gt;
 &lt;li&gt;可配置为8种输入输出模式&lt;/li&gt;

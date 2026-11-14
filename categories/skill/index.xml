@@ -7,13 +7,13 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>Detail</copyright>
-        <lastBuildDate>Sun, 31 Aug 2025 00:00:00 +0000</lastBuildDate><atom:link href="https://blog.detail.eu.org/categories/skill/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 14 Nov 2026 18:23:29 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/categories/skill/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>联通校园网自动登陆</title>
         <link>https://blog.detail.eu.org/p/1a104a/</link>
         <pubDate>Sun, 31 Aug 2025 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/1a104a/</guid>
-        <description>&lt;h1 id=&#34;联通校园网自动登陆的方法&#34;&gt;联通校园网自动登陆的方法
+        <description>&lt;img src="https://blog.detail.eu.org/p/1a104a/cover.png" alt="Featured image of post 联通校园网自动登陆" /&gt;&lt;h1 id=&#34;联通校园网自动登陆的方法&#34;&gt;联通校园网自动登陆的方法
 &lt;/h1&gt;&lt;h2 id=&#34;获取自动登陆脚本&#34;&gt;获取自动登陆脚本
 &lt;/h2&gt;&lt;ol&gt;
 &lt;li&gt;新建一个文件夹用于存放脚本&lt;em&gt;C:/AutoJobs&lt;/em&gt;&lt;/li&gt;
@@ -44,6 +44,20 @@
 &lt;li&gt;选择&lt;strong&gt;操作&lt;/strong&gt;选项卡，点击&lt;strong&gt;新建&lt;/strong&gt;。在打开的窗口中&lt;strong&gt;操作&lt;/strong&gt;选择&lt;strong&gt;启动程序&lt;/strong&gt;。在设置中，&lt;strong&gt;程序或脚本&lt;/strong&gt;填入&lt;strong&gt;pythonw程序&lt;/strong&gt;路径（&lt;em&gt;C:/Users/[YourUserName]/AppData/Local/Programs/Python/Python311/pythonw.exe&lt;/em&gt;，[YourUserName]替换为你的用户名，python311替换为你的python版本），&lt;strong&gt;添加参数&lt;/strong&gt;填入*-u autoAuth.pyw 密码[未配置默认密码时]*，&lt;strong&gt;起始于&lt;/strong&gt;填入&lt;strong&gt;autoAuth脚本&lt;/strong&gt;所在目录（&lt;em&gt;C:/AutoJobs&lt;/em&gt;）&lt;/li&gt;
 &lt;li&gt;选择&lt;strong&gt;条件&lt;/strong&gt;选项卡，在电源中&lt;u&gt;取消&lt;/u&gt;勾选&lt;strong&gt;只有计算机使用交流电源时才启动此任务&lt;/strong&gt;&lt;/li&gt;
 &lt;/ol&gt;
+&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/1a104a/authentication-flow.png&#34;
+	width=&#34;2400&#34;
+	height=&#34;1440&#34;
+	srcset=&#34;https://blog.detail.eu.org/p/1a104a/authentication-flow_hu_47e399dd83f891cb.png 480w, https://blog.detail.eu.org/p/1a104a/authentication-flow_hu_b1ffb8aa3a25c919.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;校园网自动认证流程示意：任务触发、运行脚本、检测网络、获取参数和提交认证&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;166&#34;
+		data-flex-basis=&#34;400px&#34;
+	
+&gt;&lt;/p&gt;
 &lt;h2 id=&#34;故障排查&#34;&gt;故障排查
 &lt;/h2&gt;&lt;h3 id=&#34;错误代码任务计划管理器的上次运行结果&#34;&gt;错误代码（任务计划管理器的上次运行结果）
 &lt;/h3&gt;&lt;ul&gt;
@@ -566,7 +580,7 @@
         <pubDate>Thu, 22 Feb 2024 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/bf5f6c/</guid>
-        <description>&lt;h1 id=&#34;markdown示例&#34;&gt;Markdown示例
+        <description>&lt;img src="https://blog.detail.eu.org/p/bf5f6c/cover.png" alt="Featured image of post Markdown示例" /&gt;&lt;h1 id=&#34;markdown示例&#34;&gt;Markdown示例
 &lt;/h1&gt;&lt;h2 id=&#34;标题&#34;&gt;标题
 &lt;/h2&gt;&lt;h3 id=&#34;三级标题&#34;&gt;三级标题
 &lt;/h3&gt;&lt;h4 id=&#34;四级标题&#34;&gt;四级标题
@@ -685,16 +699,20 @@ $$&lt;h2 id=&#34;表格&#34;&gt;表格
 &lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.bilibili.com/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;https://www.bilibili.com/&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id=&#34;图片&#34;&gt;图片
-&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://s2.loli.net/2024/02/05/whiEfMImzjCtDus.png&#34;
-	
-	
-	
+&lt;/h2&gt;&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/bf5f6c/markdown-example.png&#34;
+	width=&#34;2400&#34;
+	height=&#34;1240&#34;
+	srcset=&#34;https://blog.detail.eu.org/p/bf5f6c/markdown-example_hu_e99b5459c4076e57.png 480w, https://blog.detail.eu.org/p/bf5f6c/markdown-example_hu_8e996853af612041.png 1024w&#34;
 	loading=&#34;lazy&#34;
 	
-		alt=&#34;这是一张图片&#34;
+		alt=&#34;Markdown 图片示例：标题、列表、加粗文字与行内代码&#34;
 	
 	
-&gt;)&lt;/p&gt;
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;193&#34;
+		data-flex-basis=&#34;464px&#34;
+	
+&gt;&lt;/p&gt;
 &lt;h2 id=&#34;行内格式&#34;&gt;行内格式
 &lt;/h2&gt;&lt;p&gt;&lt;em&gt;斜体&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;加粗&lt;/strong&gt;&lt;/p&gt;

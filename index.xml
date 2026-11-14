@@ -7,7 +7,7 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>Detail</copyright>
-        <lastBuildDate>Sat, 14 Nov 2026 20:59:01 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sun, 15 Nov 2026 00:41:53 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>拉格朗日乘子法</title>
         <link>https://blog.detail.eu.org/p/ba2c58/</link>
         <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
@@ -92,10 +92,11 @@ $$&lt;h3 id=&#34;牛顿动量nesterov&#34;&gt;牛顿动量（Nesterov）
 &lt;/h3&gt;&lt;p&gt;尽管动量法能最终找到最优解，但是在不同维度梯度差较大时容易震荡。牛顿动量法在超前一个动量单位处进行梯度更新，公式修正为&lt;/p&gt;
 $$
 \begin{align*}
-		m&amp;\leftarrow\gamma m+\eta\nabla_\theta J(\theta+\beta m) \\
+		m&amp;\leftarrow\gamma m+\eta\nabla_\theta J(\theta-\gamma m) \\
 		\theta&amp;\leftarrow\theta -m
 	\end{align*}.
-$$&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/00a438/nesterov-lookahead.png&#34;
+$$&lt;p&gt;其中，梯度在预测点$\theta-\gamma m$处计算，右端的$m$为更新前的动量。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/00a438/nesterov-lookahead.png&#34;
 	width=&#34;2400&#34;
 	height=&#34;1425&#34;
 	srcset=&#34;https://blog.detail.eu.org/p/00a438/nesterov-lookahead_hu_e609913f66174b90.png 480w, https://blog.detail.eu.org/p/00a438/nesterov-lookahead_hu_5b659a58b5729e23.png 1024w&#34;
@@ -120,12 +121,27 @@ $$&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/00a438/nesterov-lookahe
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-plain&#34; data-lang=&#34;plain&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Gradient 最优点: (0.0000, 0.0000), 迭代次数: 816
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Momentum 最优点: (0.0000, -0.0000), 迭代次数: 176
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Nesterov 最优点: (0.0000, 0.0000), 迭代次数: 137
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-plain&#34; data-lang=&#34;plain&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Gradient 最终点: (0.0001, 0.0000), 迭代次数: 1000（达到迭代上限，未收敛）
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Momentum 最终点: (-0.0000, 0.0000), 迭代次数: 166
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Nesterov 最终点: (-0.0000, -0.0000), 迭代次数: 152
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;h4 id=&#34;优化路径&#34;&gt;优化路径
+&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/00a438/iteration-counts.png&#34;
+	width=&#34;2000&#34;
+	height=&#34;1280&#34;
+	srcset=&#34;https://blog.detail.eu.org/p/00a438/iteration-counts_hu_d5bd09ce7c3d8283.png 480w, https://blog.detail.eu.org/p/00a438/iteration-counts_hu_691bdef7f0605ffe.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;当前代码迭代次数对比：梯度下降1000次未收敛、动量法166次、Nesterov 152次&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;156&#34;
+		data-flex-basis=&#34;375px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;以上结果按当前示例代码的参数、更新顺序及停止条件复算。梯度下降达到1000次迭代上限时，检测梯度的范数约为$1.779\times10^{-4}$，仍高于$10^{-6}$的停止阈值；动量法和Nesterov分别在166次和152次迭代后满足停止条件。&lt;/p&gt;
+&lt;h4 id=&#34;优化路径&#34;&gt;优化路径
 &lt;/h4&gt;&lt;h5 id=&#34;梯度下降&#34;&gt;梯度下降
 &lt;/h5&gt;&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/00a438/d66b235138ef91b426e796c6b97de176.png&#34;
 	width=&#34;2178&#34;

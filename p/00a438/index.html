@@ -10,7 +10,7 @@
 <meta property='og:description' content="介绍梯度下降法、动量法和牛顿动量法的原理与性能比较，仿真显示牛顿动量法收敛最快。">
 <meta property='og:url' content='https://blog.detail.eu.org/p/00a438/'>
 <meta property='og:site_name' content='Detail&#39;s Blog'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='凸优化' /><meta property='article:published_time' content='2026-03-06T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-11-14T19:05:34&#43;08:00'/><meta property='og:image' content='https://blog.detail.eu.org/p/00a438/cover.png' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='凸优化' /><meta property='article:published_time' content='2026-03-06T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-11-15T00:41:53&#43;08:00'/><meta property='og:image' content='https://blog.detail.eu.org/p/00a438/cover.png' />
 <meta name="twitter:title" content="Nesterov 牛顿动量">
 <meta name="twitter:description" content="介绍梯度下降法、动量法和牛顿动量法的原理与性能比较，仿真显示牛顿动量法收敛最快。"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://blog.detail.eu.org/p/00a438/cover.png' />
@@ -365,10 +365,11 @@ $$<h3 id="牛顿动量nesterov">牛顿动量（Nesterov）
 </h3><p>尽管动量法能最终找到最优解，但是在不同维度梯度差较大时容易震荡。牛顿动量法在超前一个动量单位处进行梯度更新，公式修正为</p>
 $$
 \begin{align*}
-		m&\leftarrow\gamma m+\eta\nabla_\theta J(\theta+\beta m) \\
+		m&\leftarrow\gamma m+\eta\nabla_\theta J(\theta-\gamma m) \\
 		\theta&\leftarrow\theta -m
 	\end{align*}.
-$$<p><img src="/p/00a438/nesterov-lookahead.png"
+$$<p>其中，梯度在预测点$\theta-\gamma m$处计算，右端的$m$为更新前的动量。</p>
+<p><img src="/p/00a438/nesterov-lookahead.png"
 	width="2400"
 	height="1425"
 	srcset="/p/00a438/nesterov-lookahead_hu_e609913f66174b90.png 480w, /p/00a438/nesterov-lookahead_hu_5b659a58b5729e23.png 1024w"
@@ -393,12 +394,27 @@ $$<p><img src="/p/00a438/nesterov-lookahead.png"
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-plain" data-lang="plain"><span class="line"><span class="cl">Gradient 最优点: (0.0000, 0.0000), 迭代次数: 816
-</span></span><span class="line"><span class="cl">Momentum 最优点: (0.0000, -0.0000), 迭代次数: 176
-</span></span><span class="line"><span class="cl">Nesterov 最优点: (0.0000, 0.0000), 迭代次数: 137
+<pre tabindex="0" class="chroma"><code class="language-plain" data-lang="plain"><span class="line"><span class="cl">Gradient 最终点: (0.0001, 0.0000), 迭代次数: 1000（达到迭代上限，未收敛）
+</span></span><span class="line"><span class="cl">Momentum 最终点: (-0.0000, 0.0000), 迭代次数: 166
+</span></span><span class="line"><span class="cl">Nesterov 最终点: (-0.0000, -0.0000), 迭代次数: 152
 </span></span></code></pre></td></tr></table>
 </div>
-</div><h4 id="优化路径">优化路径
+</div><p><img src="/p/00a438/iteration-counts.png"
+	width="2000"
+	height="1280"
+	srcset="/p/00a438/iteration-counts_hu_d5bd09ce7c3d8283.png 480w, /p/00a438/iteration-counts_hu_691bdef7f0605ffe.png 1024w"
+	loading="lazy"
+	
+		alt="当前代码迭代次数对比：梯度下降1000次未收敛、动量法166次、Nesterov 152次"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="156"
+		data-flex-basis="375px"
+	
+></p>
+<p>以上结果按当前示例代码的参数、更新顺序及停止条件复算。梯度下降达到1000次迭代上限时，检测梯度的范数约为$1.779\times10^{-4}$，仍高于$10^{-6}$的停止阈值；动量法和Nesterov分别在166次和152次迭代后满足停止条件。</p>
+<h4 id="优化路径">优化路径
 </h4><h5 id="梯度下降">梯度下降
 </h5><p><img src="/p/00a438/d66b235138ef91b426e796c6b97de176.png"
 	width="2178"
@@ -750,7 +766,7 @@ $$<p><img src="/p/00a438/nesterov-lookahead.png"
 
 
         <span>
-            最后更新于 2026-11-14 19:05 &#43;0800
+            最后更新于 2026-11-15 00:41 &#43;0800
         </span>
     </section></footer>
 

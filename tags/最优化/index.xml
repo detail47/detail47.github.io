@@ -7,7 +7,7 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>Detail</copyright>
-        <lastBuildDate>Sat, 14 Nov 2026 18:23:29 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/tags/%E6%9C%80%E4%BC%98%E5%8C%96/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 14 Nov 2026 18:59:46 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/tags/%E6%9C%80%E4%BC%98%E5%8C%96/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>拉格朗日乘子法</title>
         <link>https://blog.detail.eu.org/p/ba2c58/</link>
         <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
@@ -20,16 +20,18 @@
 &lt;/h3&gt;$$
 	\min_\mathbf x f(\mathbf x)\qquad\text{s.t.}\quad g(\mathbf x)=0,
 $$&lt;p&gt;
-&lt;img src=&#34;https://blog.detail.eu.org/p/ba2c58/1fede6e5060f2bc3212a795f0c52b1cb.png&#34;
-	width=&#34;459&#34;
-	height=&#34;402&#34;
-	srcset=&#34;https://blog.detail.eu.org/p/ba2c58/1fede6e5060f2bc3212a795f0c52b1cb_hu_21f610085425b217.png 480w, https://blog.detail.eu.org/p/ba2c58/1fede6e5060f2bc3212a795f0c52b1cb_hu_56581d23dce012e2.png 1024w&#34;
+&lt;img src=&#34;https://blog.detail.eu.org/p/ba2c58/lagrange-geometry.png&#34;
+	width=&#34;2400&#34;
+	height=&#34;1530&#34;
+	srcset=&#34;https://blog.detail.eu.org/p/ba2c58/lagrange-geometry_hu_51537e1d95e12172.png 480w, https://blog.detail.eu.org/p/ba2c58/lagrange-geometry_hu_62faca038fb5d4c8.png 1024w&#34;
 	loading=&#34;lazy&#34;
+	
+		alt=&#34;拉格朗日乘子法几何示意：目标函数等值线与约束双曲线相切，梯度共线&#34;
 	
 	
 		class=&#34;gallery-image&#34; 
-		data-flex-grow=&#34;114&#34;
-		data-flex-basis=&#34;274px&#34;
+		data-flex-grow=&#34;156&#34;
+		data-flex-basis=&#34;376px&#34;
 	
 &gt;&lt;/p&gt;
 &lt;p&gt;约束曲面与极值曲面相切的点为极值点$\mathbf x^\ast$。&lt;/p&gt;

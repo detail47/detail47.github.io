@@ -7,13 +7,13 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>Detail</copyright>
-        <lastBuildDate>Sat, 14 Nov 2026 18:23:29 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/tags/%E5%87%B8%E4%BC%98%E5%8C%96/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 14 Nov 2026 19:05:34 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/tags/%E5%87%B8%E4%BC%98%E5%8C%96/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>Nesterov 牛顿动量</title>
         <link>https://blog.detail.eu.org/p/00a438/</link>
         <pubDate>Fri, 06 Mar 2026 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/p/00a438/</guid>
-        <description>&lt;img src="https://blog.detail.eu.org/p/00a438/surf.png" alt="Featured image of post Nesterov 牛顿动量" /&gt;&lt;h2 id=&#34;基本理论&#34;&gt;基本理论
+        <description>&lt;img src="https://blog.detail.eu.org/p/00a438/cover.png" alt="Featured image of post Nesterov 牛顿动量" /&gt;&lt;h2 id=&#34;基本理论&#34;&gt;基本理论
 &lt;/h2&gt;&lt;h3 id=&#34;动量法momentum&#34;&gt;动量法（Momentum）
 &lt;/h3&gt;&lt;p&gt;普通梯度下降法$\theta\leftarrow\theta-\eta\nabla_\theta J(\theta)$在接近最优值时收敛速度会变慢，有事甚至陷入局部最优。这时如果考虑历史梯度，将会引导参数向最优值更快收敛，这就是动量算法基本思想。&lt;/p&gt;
 $$
@@ -28,7 +28,21 @@ $$
 		m&amp;\leftarrow\gamma m+\eta\nabla_\theta J(\theta+\beta m) \\
 		\theta&amp;\leftarrow\theta -m
 	\end{align*}.
-$$&lt;h2 id=&#34;仿真&#34;&gt;仿真
+$$&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/00a438/nesterov-lookahead.png&#34;
+	width=&#34;2400&#34;
+	height=&#34;1425&#34;
+	srcset=&#34;https://blog.detail.eu.org/p/00a438/nesterov-lookahead_hu_e609913f66174b90.png 480w, https://blog.detail.eu.org/p/00a438/nesterov-lookahead_hu_5b659a58b5729e23.png 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Nesterov原理示意：按文末MATLAB代码先预测位置y，再在预测点求梯度并更新动量和参数&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;168&#34;
+		data-flex-basis=&#34;404px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;h2 id=&#34;仿真&#34;&gt;仿真
 &lt;/h2&gt;&lt;p&gt;对二元函数$z=x^2-4xy+10y^2$分别用梯度下降法、动量法和牛顿动量法求最小值。$\eta=0.012, \gamma=0.8$。梯度下降方法速度慢，动量法震荡明显。&lt;/p&gt;
 &lt;h3 id=&#34;结果&#34;&gt;结果
 &lt;/h3&gt;&lt;h4 id=&#34;迭代结果和迭代次数&#34;&gt;迭代结果和迭代次数

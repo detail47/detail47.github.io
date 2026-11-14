@@ -7,7 +7,7 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>Detail</copyright>
-        <lastBuildDate>Sat, 14 Nov 2026 18:23:29 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/categories/electronic/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 14 Nov 2026 20:59:01 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/categories/electronic/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>Buck电路</title>
         <link>https://blog.detail.eu.org/p/6713df/</link>
         <pubDate>Sun, 08 Dec 2024 00:00:00 +0000</pubDate>
@@ -120,7 +120,7 @@ $$
         &amp;I_{LP}=I_o+\frac{V_o+V_d}{2\cdot f\cdot L}\cdot\frac{V_i-V_o}{V_i+V_d}\\
         &amp;对于同步Buck:\ I_{LP}=I_o+\frac{V_o}{2\cdot f\cdot L}\cdot(1-\frac{V_o}{V_i})
     \end{align*}
-$$&lt;p&gt;在设计中电感纹波电流$\Delta I_L$应该是$I_L$的 ==20%~40%== 为宜，即$\Delta I_L=(0.2\sim 0.4)\cdot I_L$
+$$&lt;p&gt;在设计中电感纹波电流$\Delta I_L$应该是$I_L$的 &lt;mark&gt;20%~40%&lt;/mark&gt; 为宜，即$\Delta I_L=(0.2\sim 0.4)\cdot I_L$
 因此即可得出电感的感值：&lt;/p&gt;
 $$
 \begin{align*}

@@ -7,7 +7,7 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>Detail</copyright>
-        <lastBuildDate>Sat, 14 Nov 2026 18:23:29 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/tags/matlab/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 14 Nov 2026 20:38:25 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/tags/matlab/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>IHT</title>
         <link>https://blog.detail.eu.org/p/146a5f/</link>
         <pubDate>Tue, 10 Feb 2026 00:00:00 +0000</pubDate>
@@ -22,7 +22,7 @@ $$&lt;p&gt;
 可以得到其迭代算法
 &lt;/p&gt;
 $$
-	\mathbf y^{n+1}=H_M(\mathbf y^n+\Phi^\rm H(\mathbf x-\Phi\mathbf y^n)),
+	\mathbf y^{n+1}=H_M(\mathbf y^n+\Phi^{\mathrm{H}}(\mathbf x-\Phi\mathbf y^n)),
 $$&lt;p&gt;
 其中，$H_M$为非线性算子，其返回$M$维最大幅值
 &lt;/p&gt;
@@ -53,18 +53,18 @@ $$&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/146a5f/hard-threshold.p
 &lt;/h3&gt;$$
 	C_M^S(\mathbf{y,z})=\lVert \mathbf{x-\Phi y} \rVert_2^2 - \lVert \mathbf{\Phi y-\Phi z} \rVert_2^2 + \lVert \mathbf{y-z} \rVert_2^2 \qquad \lVert\mathbf\Phi\rVert_2\lt1,
 $$&lt;p&gt;
-当$\mathbf{y=z}$时，该函数即为原目标函数，其余情况下均大于目标函数。$\lVert\mathbf\Phi\rVert_2\lt1$由$0\lt eig(\mathbf I-\mathbf \Phi^\rm{H} \mathbf\Phi)\lt 1$推导出。&lt;/p&gt;
+当$\mathbf{y=z}$时，该函数即为原目标函数，其余情况下均大于目标函数。$\lVert\mathbf\Phi\rVert_2\lt1$由$0\lt eig(\mathbf I-\mathbf \Phi^{\mathrm{H}} \mathbf\Phi)\lt 1$推导出。&lt;/p&gt;
 &lt;h3 id=&#34;替代目标函数变形&#34;&gt;替代目标函数变形
 &lt;/h3&gt;$$
-	C_M^S(\mathbf{y,z})=\sum_i[y_i^2-2y_i(z_i+\phi_i^\rm{T}\mathbf x-\phi_i^\rm{T}\mathbf{\Phi z})]+\lVert\mathbf x\rVert_2^2+\lVert\mathbf z\rVert_2^2+\lVert\mathbf{\Phi z}\rVert_2^2,
+	C_M^S(\mathbf{y,z})=\sum_i[y_i^2-2y_i(z_i+\phi_i^{\mathrm{T}}\mathbf x-\phi_i^{\mathrm{T}}\mathbf{\Phi z})]+\lVert\mathbf x\rVert_2^2+\lVert\mathbf z\rVert_2^2+\lVert\mathbf{\Phi z}\rVert_2^2,
 $$&lt;p&gt;
 由于优化目标为$\mathbf y$，而后面三项与其无关。因此，对其优化时忽略这三项不影响结果。
 &lt;/p&gt;
 $$
-	C_M^S(\mathbf{y,z})\propto\sum_i[y_i^2-2y_i(z_i+\phi_i^\rm{T}\mathbf x-\phi_i^\rm{T}\mathbf{\Phi z})].
+	C_M^S(\mathbf{y,z})\propto\sum_i[y_i^2-2y_i(z_i+\phi_i^{\mathrm{T}}\mathbf x-\phi_i^{\mathrm{T}}\mathbf{\Phi z})].
 $$&lt;h3 id=&#34;极值点获取&#34;&gt;极值点获取
 &lt;/h3&gt;$$
-	y_i^*=z_i+\phi_i^\rm H\mathbf x-\phi_i^\rm H\mathbf{\Phi z},
+	y_i^*=z_i+\phi_i^{\mathrm{H}}\mathbf x-\phi_i^{\mathrm{H}}\mathbf{\Phi z},
 $$&lt;p&gt;
 极值点通过简单的配方法即可获得。这时，取得最小值$\sum_i{-(y_i^*)^2}$。&lt;/p&gt;
 &lt;h3 id=&#34;迭代公式获取&#34;&gt;迭代公式获取

@@ -7,7 +7,7 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>Detail</copyright>
-        <lastBuildDate>Sat, 14 Nov 2026 18:23:29 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/tags/stm32/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 14 Nov 2026 20:59:01 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/tags/stm32/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>STM32 SPI</title>
         <link>https://blog.detail.eu.org/p/fd124b/</link>
         <pubDate>Mon, 26 Feb 2024 00:00:00 +0000</pubDate>
@@ -3322,11 +3322,11 @@ ARPE=1时，TIMx_ARR有预装入。ARR值在下次重装时生效&lt;/p&gt;
       &lt;/tr&gt;
       &lt;tr&gt;
           &lt;td&gt;PWM模式1&lt;/td&gt;
-          &lt;td&gt;向上计数：CNT&amp;lt;CCR时，REF置有效电平，CNT≥CCR时，REF置无效电平&lt;code&gt;&amp;lt;br&amp;gt;&lt;/code&gt;向下计数：CNT&amp;gt;CCR时，REF置无效电平，CNT≤CCR时，REF置有效电平&lt;/td&gt;
+          &lt;td&gt;向上计数：CNT&amp;lt;CCR时，REF置有效电平，CNT≥CCR时，REF置无效电平&lt;br&gt;向下计数：CNT&amp;gt;CCR时，REF置无效电平，CNT≤CCR时，REF置有效电平&lt;/td&gt;
       &lt;/tr&gt;
       &lt;tr&gt;
           &lt;td&gt;PWM模式2&lt;/td&gt;
-          &lt;td&gt;向上计数：CNT&amp;lt;CCR时，REF置无效电平，CNT≥CCR时，REF置有效电平&lt;code&gt;&amp;lt;br&amp;gt;&lt;/code&gt;向下计数：CNT&amp;gt;CCR时，REF置有效电平，CNT≤CCR时，REF置无效电平&lt;/td&gt;
+          &lt;td&gt;向上计数：CNT&amp;lt;CCR时，REF置无效电平，CNT≥CCR时，REF置有效电平&lt;br&gt;向下计数：CNT&amp;gt;CCR时，REF置有效电平，CNT≤CCR时，REF置无效电平&lt;/td&gt;
       &lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;
@@ -3806,7 +3806,7 @@ $$&lt;h3 id=&#34;主从触发&#34;&gt;主从触发
       &lt;tr&gt;
           &lt;td&gt;TIM_SlaveMode_Reset&lt;/td&gt;
           &lt;td&gt;((uint16_t)0x0004)&lt;/td&gt;
-          &lt;td&gt;Rising edge of the selected trigger signal (TRGI) re-initializes&lt;code&gt;&amp;lt;br&amp;gt;&lt;/code&gt; the counter and triggers an update of the registers.&lt;/td&gt;
+          &lt;td&gt;Rising edge of the selected trigger signal (TRGI) re-initializes&lt;br&gt; the counter and triggers an update of the registers.&lt;/td&gt;
       &lt;/tr&gt;
       &lt;tr&gt;
           &lt;td&gt;TIM_SlaveMode_Gated&lt;/td&gt;
@@ -4534,7 +4534,7 @@ $$&lt;h3 id=&#34;主从触发&#34;&gt;主从触发
 &lt;li&gt;&lt;code&gt;NVIC_IRQChannelSubPriority&lt;/code&gt;为响应优先级
 中断触发后，将会进入中断函数 &lt;code&gt;void xHandler(void)&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;EXTI_GetITStatus&lt;/code&gt;函数可获取某个中断标志位&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;EXTI_ClearITPendingBit&lt;/code&gt;函数可清除某个中断标志位（&lt;strong&gt;&lt;code&gt;&amp;lt;u&amp;gt;&lt;/code&gt;必须 &lt;code&gt;&amp;lt;/u&amp;gt;&lt;/code&gt;&lt;/strong&gt;）&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;EXTI_ClearITPendingBit&lt;/code&gt;函数可清除某个中断标志位（&lt;strong&gt;&lt;u&gt;必须 &lt;/u&gt;&lt;/strong&gt;）&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h4 id=&#34;中断通道以stm32f10x_为准&#34;&gt;中断通道（以&lt;a class=&#34;link&#34; href=&#34;https://blog.csdn.net/weiaipan1314/article/details/112596356&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;STM32F10X_MD&lt;/a&gt;为准）

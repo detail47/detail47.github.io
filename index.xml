@@ -7,7 +7,7 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>Detail</copyright>
-        <lastBuildDate>Sat, 14 Nov 2026 19:05:34 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 14 Nov 2026 20:59:01 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>拉格朗日乘子法</title>
         <link>https://blog.detail.eu.org/p/ba2c58/</link>
         <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
@@ -685,7 +685,7 @@ $$&lt;p&gt;
 可以得到其迭代算法
 &lt;/p&gt;
 $$
-	\mathbf y^{n+1}=H_M(\mathbf y^n+\Phi^\rm H(\mathbf x-\Phi\mathbf y^n)),
+	\mathbf y^{n+1}=H_M(\mathbf y^n+\Phi^{\mathrm{H}}(\mathbf x-\Phi\mathbf y^n)),
 $$&lt;p&gt;
 其中，$H_M$为非线性算子，其返回$M$维最大幅值
 &lt;/p&gt;
@@ -716,18 +716,18 @@ $$&lt;p&gt;&lt;img src=&#34;https://blog.detail.eu.org/p/146a5f/hard-threshold.p
 &lt;/h3&gt;$$
 	C_M^S(\mathbf{y,z})=\lVert \mathbf{x-\Phi y} \rVert_2^2 - \lVert \mathbf{\Phi y-\Phi z} \rVert_2^2 + \lVert \mathbf{y-z} \rVert_2^2 \qquad \lVert\mathbf\Phi\rVert_2\lt1,
 $$&lt;p&gt;
-当$\mathbf{y=z}$时，该函数即为原目标函数，其余情况下均大于目标函数。$\lVert\mathbf\Phi\rVert_2\lt1$由$0\lt eig(\mathbf I-\mathbf \Phi^\rm{H} \mathbf\Phi)\lt 1$推导出。&lt;/p&gt;
+当$\mathbf{y=z}$时，该函数即为原目标函数，其余情况下均大于目标函数。$\lVert\mathbf\Phi\rVert_2\lt1$由$0\lt eig(\mathbf I-\mathbf \Phi^{\mathrm{H}} \mathbf\Phi)\lt 1$推导出。&lt;/p&gt;
 &lt;h3 id=&#34;替代目标函数变形&#34;&gt;替代目标函数变形
 &lt;/h3&gt;$$
-	C_M^S(\mathbf{y,z})=\sum_i[y_i^2-2y_i(z_i+\phi_i^\rm{T}\mathbf x-\phi_i^\rm{T}\mathbf{\Phi z})]+\lVert\mathbf x\rVert_2^2+\lVert\mathbf z\rVert_2^2+\lVert\mathbf{\Phi z}\rVert_2^2,
+	C_M^S(\mathbf{y,z})=\sum_i[y_i^2-2y_i(z_i+\phi_i^{\mathrm{T}}\mathbf x-\phi_i^{\mathrm{T}}\mathbf{\Phi z})]+\lVert\mathbf x\rVert_2^2+\lVert\mathbf z\rVert_2^2+\lVert\mathbf{\Phi z}\rVert_2^2,
 $$&lt;p&gt;
 由于优化目标为$\mathbf y$，而后面三项与其无关。因此，对其优化时忽略这三项不影响结果。
 &lt;/p&gt;
 $$
-	C_M^S(\mathbf{y,z})\propto\sum_i[y_i^2-2y_i(z_i+\phi_i^\rm{T}\mathbf x-\phi_i^\rm{T}\mathbf{\Phi z})].
+	C_M^S(\mathbf{y,z})\propto\sum_i[y_i^2-2y_i(z_i+\phi_i^{\mathrm{T}}\mathbf x-\phi_i^{\mathrm{T}}\mathbf{\Phi z})].
 $$&lt;h3 id=&#34;极值点获取&#34;&gt;极值点获取
 &lt;/h3&gt;$$
-	y_i^*=z_i+\phi_i^\rm H\mathbf x-\phi_i^\rm H\mathbf{\Phi z},
+	y_i^*=z_i+\phi_i^{\mathrm{H}}\mathbf x-\phi_i^{\mathrm{H}}\mathbf{\Phi z},
 $$&lt;p&gt;
 极值点通过简单的配方法即可获得。这时，取得最小值$\sum_i{-(y_i^*)^2}$。&lt;/p&gt;
 &lt;h3 id=&#34;迭代公式获取&#34;&gt;迭代公式获取
@@ -1980,7 +1980,7 @@ $$
 $$&lt;p&gt;该类算法可以分为内点法（Interior Point Method, IPM）和一阶算法。
 内点法的典型算法有基追踪（BP）、$L_1$正则化最小二乘（$L_1$-LS）、$L_1$-magic等。它们属于重构精度较高的高阶算法，但是它们对高阶问题的求解效率很低。
 一阶算法的代表有梯度投影（GPSR）、软阈值迭代（IST, TwIST, FIST）、Bregman、不动点延拓（FPC, FPC-AC）、基于Nesterov理论的算法（NESTA）、一阶锥求解器（TFOCS）、交替方向法（ADM/ADMM）等。这类方法对高维问题的求解非常有效。
-$L_1$范数最小化算法可以用来重构&lt;code&gt;&amp;lt;u&amp;gt;&lt;/code&gt;稀疏性较差的信号&lt;code&gt;&amp;lt;/u&amp;gt;&lt;/code&gt;，对加性噪声具有良好的鲁棒性。&lt;/p&gt;
+$L_1$范数最小化算法可以用来重构&lt;u&gt;稀疏性较差的信号&lt;/u&gt;，对加性噪声具有良好的鲁棒性。&lt;/p&gt;
 &lt;h4 id=&#34;非凸优化&#34;&gt;非凸优化
 &lt;/h4&gt;&lt;p&gt;非凸优化与之类似，主要的研究方向是基于迭代重加权原理和基于$L_q(0&amp;lt;q&amp;lt;1)$正则化理论。
 基于迭代重加权原理的算法由优化最小法（Majorization Minimization）框架推导而来。基本思想是利用与未知信号相关的加权矩阵求解一个优化问题序列。典型的算法有迭代重加权最小二乘（IRLS）和FOCUSS等。
@@ -1988,9 +1988,9 @@ $L_1$范数最小化算法可以用来重构&lt;code&gt;&amp;lt;u&amp;gt;&lt;/co
 $$
 \hat s = \arg\min_s \{{\lVert Rs-y\rVert_2}+\lambda\lVert s\rVert^q_q\}.
 $$&lt;p&gt;典型的算法有$L_{1/2}$阈值迭代算法和$L_{2/3}$阈值迭代算法。
-相比于凸优化算法，非凸优化算法通常对稀疏信号的&lt;code&gt;&amp;lt;u&amp;gt;&lt;/code&gt;重构精度更高&lt;code&gt;&amp;lt;/u&amp;gt;&lt;/code&gt;，然而若参数选择不合适&lt;code&gt;&amp;lt;u&amp;gt;&lt;/code&gt;极易收敛到局部极小值&lt;code&gt;&amp;lt;/u&amp;gt;&lt;/code&gt;，导致信号重构结果出现偏差。&lt;/p&gt;
+相比于凸优化算法，非凸优化算法通常对稀疏信号的&lt;u&gt;重构精度更高&lt;/u&gt;，然而若参数选择不合适&lt;u&gt;极易收敛到局部极小值&lt;/u&gt;，导致信号重构结果出现偏差。&lt;/p&gt;
 &lt;h3 id=&#34;基于贪婪追踪&#34;&gt;基于贪婪追踪
-&lt;/h3&gt;&lt;p&gt;贪婪追踪算法是一类搜索算法，此类算法主要包含两个步骤，即支集选择和系数更新。现有各种贪婪追踪算法主要由匹配追踪（MP）和正交匹配追踪（OMP）发展而来。典型的算法有OMP、IHT等，此类算法优势是&lt;code&gt;&amp;lt;u&amp;gt;&lt;/code&gt;在稀疏性较强时，能迅速重建所需信号。当信号稀疏性较弱或测量存在噪声时，运算效率低、重建结果与真实值之间会存在很大偏差&lt;code&gt;&amp;lt;/u&amp;gt;&lt;/code&gt;&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;贪婪追踪算法是一类搜索算法，此类算法主要包含两个步骤，即支集选择和系数更新。现有各种贪婪追踪算法主要由匹配追踪（MP）和正交匹配追踪（OMP）发展而来。典型的算法有OMP、IHT等，此类算法优势是&lt;u&gt;在稀疏性较强时，能迅速重建所需信号。当信号稀疏性较弱或测量存在噪声时，运算效率低、重建结果与真实值之间会存在很大偏差&lt;/u&gt;&lt;/p&gt;
 &lt;h3 id=&#34;基于贝叶斯&#34;&gt;基于贝叶斯
 &lt;/h3&gt;&lt;p&gt;贝叶斯重构算法是通过将信号稀疏性与先验信息关联，从概率论角度求解稀疏信号的一类算法。典型的有基于稀疏性贝叶斯学习和基于图模型的信息传递算法。&lt;/p&gt;
 </description>
@@ -2968,7 +2968,7 @@ $$
         &amp;I_{LP}=I_o+\frac{V_o+V_d}{2\cdot f\cdot L}\cdot\frac{V_i-V_o}{V_i+V_d}\\
         &amp;对于同步Buck:\ I_{LP}=I_o+\frac{V_o}{2\cdot f\cdot L}\cdot(1-\frac{V_o}{V_i})
     \end{align*}
-$$&lt;p&gt;在设计中电感纹波电流$\Delta I_L$应该是$I_L$的 ==20%~40%== 为宜，即$\Delta I_L=(0.2\sim 0.4)\cdot I_L$
+$$&lt;p&gt;在设计中电感纹波电流$\Delta I_L$应该是$I_L$的 &lt;mark&gt;20%~40%&lt;/mark&gt; 为宜，即$\Delta I_L=(0.2\sim 0.4)\cdot I_L$
 因此即可得出电感的感值：&lt;/p&gt;
 $$
 \begin{align*}
@@ -3572,12 +3572,12 @@ $$&lt;h2 id=&#34;表格&#34;&gt;表格
 &lt;p&gt;&lt;strong&gt;加粗&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;&lt;u&gt;下划线&lt;/u&gt;&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;print(&amp;quot;Hello World&amp;quot;)	#代码&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;:smile: :sob: :joy:	&lt;a class=&#34;link&#34; href=&#34;https://github.com/zhouie/markdown-emoji/blob/master/README.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+&lt;p&gt;😄 😭 😂	&lt;a class=&#34;link&#34; href=&#34;https://github.com/zhouie/markdown-emoji/blob/master/README.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;表情符号大全&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;$\theta=x^2$&lt;/p&gt;
-&lt;p&gt;H&lt;del&gt;2&lt;/del&gt;O&lt;/p&gt;
-&lt;p&gt;X^2^&lt;/p&gt;
-&lt;p&gt;==高亮==&lt;/p&gt;
+&lt;p&gt;H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;
+&lt;p&gt;X&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;&lt;mark&gt;高亮&lt;/mark&gt;&lt;/p&gt;
 &lt;h4 id=&#34;bilibilihugo-rich-content&#34;&gt;BiliBili(Hugo Rich Content)
 &lt;/h4&gt;
 
@@ -3598,13 +3598,7 @@ $$&lt;h2 id=&#34;表格&#34;&gt;表格
     &lt;/iframe&gt;
 &lt;/div&gt;
 
-&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
-&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;div class=&#34;footnotes&#34; role=&#34;doc-endnotes&#34;&gt;
+&lt;div class=&#34;footnotes&#34; role=&#34;doc-endnotes&#34;&gt;
 &lt;hr&gt;
 &lt;ol&gt;
 &lt;li id=&#34;fn:1&#34;&gt;
@@ -6564,11 +6558,11 @@ ARPE=1时，TIMx_ARR有预装入。ARR值在下次重装时生效&lt;/p&gt;
       &lt;/tr&gt;
       &lt;tr&gt;
           &lt;td&gt;PWM模式1&lt;/td&gt;
-          &lt;td&gt;向上计数：CNT&amp;lt;CCR时，REF置有效电平，CNT≥CCR时，REF置无效电平&lt;code&gt;&amp;lt;br&amp;gt;&lt;/code&gt;向下计数：CNT&amp;gt;CCR时，REF置无效电平，CNT≤CCR时，REF置有效电平&lt;/td&gt;
+          &lt;td&gt;向上计数：CNT&amp;lt;CCR时，REF置有效电平，CNT≥CCR时，REF置无效电平&lt;br&gt;向下计数：CNT&amp;gt;CCR时，REF置无效电平，CNT≤CCR时，REF置有效电平&lt;/td&gt;
       &lt;/tr&gt;
       &lt;tr&gt;
           &lt;td&gt;PWM模式2&lt;/td&gt;
-          &lt;td&gt;向上计数：CNT&amp;lt;CCR时，REF置无效电平，CNT≥CCR时，REF置有效电平&lt;code&gt;&amp;lt;br&amp;gt;&lt;/code&gt;向下计数：CNT&amp;gt;CCR时，REF置有效电平，CNT≤CCR时，REF置无效电平&lt;/td&gt;
+          &lt;td&gt;向上计数：CNT&amp;lt;CCR时，REF置无效电平，CNT≥CCR时，REF置有效电平&lt;br&gt;向下计数：CNT&amp;gt;CCR时，REF置有效电平，CNT≤CCR时，REF置无效电平&lt;/td&gt;
       &lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;
@@ -7048,7 +7042,7 @@ $$&lt;h3 id=&#34;主从触发&#34;&gt;主从触发
       &lt;tr&gt;
           &lt;td&gt;TIM_SlaveMode_Reset&lt;/td&gt;
           &lt;td&gt;((uint16_t)0x0004)&lt;/td&gt;
-          &lt;td&gt;Rising edge of the selected trigger signal (TRGI) re-initializes&lt;code&gt;&amp;lt;br&amp;gt;&lt;/code&gt; the counter and triggers an update of the registers.&lt;/td&gt;
+          &lt;td&gt;Rising edge of the selected trigger signal (TRGI) re-initializes&lt;br&gt; the counter and triggers an update of the registers.&lt;/td&gt;
       &lt;/tr&gt;
       &lt;tr&gt;
           &lt;td&gt;TIM_SlaveMode_Gated&lt;/td&gt;
@@ -7776,7 +7770,7 @@ $$&lt;h3 id=&#34;主从触发&#34;&gt;主从触发
 &lt;li&gt;&lt;code&gt;NVIC_IRQChannelSubPriority&lt;/code&gt;为响应优先级
 中断触发后，将会进入中断函数 &lt;code&gt;void xHandler(void)&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;EXTI_GetITStatus&lt;/code&gt;函数可获取某个中断标志位&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;EXTI_ClearITPendingBit&lt;/code&gt;函数可清除某个中断标志位（&lt;strong&gt;&lt;code&gt;&amp;lt;u&amp;gt;&lt;/code&gt;必须 &lt;code&gt;&amp;lt;/u&amp;gt;&lt;/code&gt;&lt;/strong&gt;）&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;EXTI_ClearITPendingBit&lt;/code&gt;函数可清除某个中断标志位（&lt;strong&gt;&lt;u&gt;必须 &lt;/u&gt;&lt;/strong&gt;）&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h4 id=&#34;中断通道以stm32f10x_为准&#34;&gt;中断通道（以&lt;a class=&#34;link&#34; href=&#34;https://blog.csdn.net/weiaipan1314/article/details/112596356&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;STM32F10X_MD&lt;/a&gt;为准）

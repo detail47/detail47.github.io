@@ -8,6 +8,14 @@
         <language>zh-cn</language>
         <copyright>Detail</copyright>
         <lastBuildDate>Tue, 22 Dec 2026 21:58:28 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/categories/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>电子</title>
+        <link>https://blog.detail.eu.org/categories/electronic/</link>
+        <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+        
+        <guid>https://blog.detail.eu.org/categories/electronic/</guid>
+        <description>&lt;img src="https://blog.detail.eu.org/categories/electronic/ele.png" alt="Featured image of post 电子" /&gt;</description>
+        </item>
+        <item>
         <title>算法</title>
         <link>https://blog.detail.eu.org/categories/algorithm/</link>
         <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
@@ -38,14 +46,6 @@
         
         <guid>https://blog.detail.eu.org/categories/communication/</guid>
         <description>&lt;img src="https://blog.detail.eu.org/categories/communication/gdj-radio-tower-5569217_1280.png" alt="Featured image of post 通信" /&gt;</description>
-        </item>
-        <item>
-        <title>电子</title>
-        <link>https://blog.detail.eu.org/categories/electronic/</link>
-        <pubDate>Sun, 08 Dec 2024 00:00:00 +0000</pubDate>
-        
-        <guid>https://blog.detail.eu.org/categories/electronic/</guid>
-        <description>&lt;img src="https://blog.detail.eu.org/categories/electronic/ele.png" alt="Featured image of post 电子" /&gt;</description>
         </item>
         <item>
         <title>编程</title>

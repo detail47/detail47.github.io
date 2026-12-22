@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="基于 SignalProcExp 仓库的 MATLAB 实验，梳理 24GHz 三角波 FMCW 雷达的差拍信号仿真、回波数据读取、测距测速、自由落体加速度估计（G2 方案）及高精度测距与正弦波调制实验。">
+<title>信号处理综合实验：24GHz 三角波 FMCW 雷达测距、测速与加速度估计</title>
+
+<link rel='canonical' href='https://blog.detail.eu.org/p/95757f/'>
+
+<link rel="stylesheet" href="/scss/style.min.86591c898bd806857815fbb8c47e8d3fed97c133b78e83d9bfc27b164dd0aa2b.css"><meta property='og:title' content="信号处理综合实验：24GHz 三角波 FMCW 雷达测距、测速与加速度估计">
+<meta property='og:description' content="基于 SignalProcExp 仓库的 MATLAB 实验，梳理 24GHz 三角波 FMCW 雷达的差拍信号仿真、回波数据读取、测距测速、自由落体加速度估计（G2 方案）及高精度测距与正弦波调制实验。">
+<meta property='og:url' content='https://blog.detail.eu.org/p/95757f/'>
+<meta property='og:site_name' content='Detail&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='MATLAB' /><meta property='article:tag' content='FMCW雷达' /><meta property='article:tag' content='信号处理' /><meta property='article:tag' content='测距' /><meta property='article:tag' content='测速' /><meta property='article:tag' content='加速度估计' /><meta property='article:published_time' content='2026-12-22T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-22T00:00:00&#43;00:00'/><meta property='og:image' content='https://blog.detail.eu.org/p/95757f/cover.png' />
+<meta name="twitter:title" content="信号处理综合实验：24GHz 三角波 FMCW 雷达测距、测速与加速度估计">
+<meta name="twitter:description" content="基于 SignalProcExp 仓库的 MATLAB 实验，梳理 24GHz 三角波 FMCW 雷达的差拍信号仿真、回波数据读取、测距测速、自由落体加速度估计（G2 方案）及高精度测距与正弦波调制实验。"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://blog.detail.eu.org/p/95757f/cover.png' />
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/img/avatar_hu_c89fa279e410603e.png" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+                    <span class="emoji">😉</span>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">Detail&#39;s Blog</a></h1>
+            <h2 class="site-description">本站点作为个人学习笔记</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='mailto:linxiangxi@outlook.com'
+                        target="_blank"
+                        title="Email"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-mail"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /><path d="M3 7l9 6l9 -6" /></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://t.me/detail47'
+                        target="_blank"
+                        title="Telegram"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-telegram"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4" /></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/detail47'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='/index.xml'
+                        target="_blank"
+                        title="RSS"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-rss"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M4 4a16 16 0 0 1 16 16" /><path d="M4 11a9 9 0 0 1 9 9" /></svg>
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#实验背景与仓库结构">实验背景与仓库结构</a></li>
+    <li><a href="#job1三角波-fmcw-差拍信号仿真">Job1：三角波 FMCW 差拍信号仿真</a></li>
+    <li><a href="#job2回波数据读取与观察">Job2：回波数据读取与观察</a>
+      <ol>
+        <li><a href="#dataloader-数据读取类">dataloader 数据读取类</a></li>
+        <li><a href="#job2-的三组观察脚本">Job2 的三组观察脚本</a></li>
+      </ol>
+    </li>
+    <li><a href="#job3三角波调制下的测距与测速">Job3：三角波调制下的测距与测速</a>
+      <ol>
+        <li><a href="#复信号频谱与去直流">复信号频谱与去直流</a></li>
+        <li><a href="#距离估计">距离估计</a></li>
+        <li><a href="#上下扫频分离与速度估计">上下扫频分离与速度估计</a></li>
+        <li><a href="#正弦波与三角波-fft-对比">正弦波与三角波 FFT 对比</a></li>
+      </ol>
+    </li>
+    <li><a href="#job4自由落体加速度估计g2-方案">Job4：自由落体加速度估计（G2 方案）</a>
+      <ol>
+        <li><a href="#数据读取符号约定与信号模型">数据读取、符号约定与信号模型</a></li>
+        <li><a href="#第一阶段czt-中心速度估计">第一阶段：CZT 中心速度估计</a></li>
+        <li><a href="#第二阶段速度-加速度二维匹配滤波器组">第二阶段：速度-加速度二维匹配滤波器组</a>
+          <ol>
+            <li><a href="#匹配滤波功率">匹配滤波功率</a></li>
+            <li><a href="#网格与搜索范围">网格与搜索范围</a></li>
+            <li><a href="#逐加速度补偿与-czt-速度扫描">逐加速度补偿与 CZT 速度扫描</a></li>
+            <li><a href="#fminsearch-连续细化与输出">fminsearch 连续细化与输出</a></li>
+            <li><a href="#方法特点">方法特点</a></li>
+          </ol>
+        </li>
+      </ol>
+    </li>
+    <li><a href="#job5高精度测距仿真对比">Job5：高精度测距仿真对比</a>
+      <ol>
+        <li><a href="#fftft-插值法">FFT+FT 插值法</a></li>
+        <li><a href="#谱最大值估计法sme">谱最大值估计法（SME）</a></li>
+        <li><a href="#chirp-z-变换法">Chirp-Z 变换法</a></li>
+        <li><a href="#zoom-fft-法">Zoom FFT 法</a></li>
+        <li><a href="#四种方法对照">四种方法对照</a></li>
+      </ol>
+    </li>
+    <li><a href="#job6正弦波调制下的测距与测速">Job6：正弦波调制下的测距与测速</a>
+      <ol>
+        <li><a href="#预处理与边沿分割">预处理与边沿分割</a></li>
+        <li><a href="#czt-细化与距离速度公式">CZT 细化与距离、速度公式</a></li>
+      </ol>
+    </li>
+    <li><a href="#小结与复现说明">小结与复现说明</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="has-image main-article">
+    <header class="article-header">
+        <div class="article-image">
+            <a href="/p/95757f/">
+                <img src="/p/95757f/cover_hu_6425c42e12b3ad36.png"
+                        srcset="/p/95757f/cover_hu_6425c42e12b3ad36.png 800w, /p/95757f/cover_hu_ccce1f2c95f72d7b.png 1600w"
+                        width="800" 
+                        height="450" 
+                        loading="lazy"
+                        alt="Featured image of post 信号处理综合实验：24GHz 三角波 FMCW 雷达测距、测速与加速度估计" />
+                
+            </a>
+        </div>
+    
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/electronic/" style="background-color: hsl(9, 60%, 84%); color: hsl(9, 60%, 15%);">
+                电子
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/95757f/">信号处理综合实验：24GHz 三角波 FMCW 雷达测距、测速与加速度估计</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            基于 SignalProcExp 仓库的 MATLAB 实验，梳理 24GHz 三角波 FMCW 雷达的差拍信号仿真、回波数据读取、测距测速、自由落体加速度估计（G2 方案）及高精度测距与正弦波调制实验。
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published" datetime='2026-12-22T00:00:00Z'>2026-12-22</time>
+            </div>
+        
+
+        
+    </footer>
+    
+
+    
+</div>
+
+</header>
+
+    <section class="article-content">
+    
+    
+    <p>本文整理 GitHub 仓库 <a class="link" href="https://github.com/detail47/SignalProcExp"  target="_blank" rel="noopener"
+    >detail47/SignalProcExp</a>（<code>main</code> 分支，对照提交 <code>bb78222</code>）中的 Job1–Job6 MATLAB 实验。仓库围绕 24GHz 三角波调频连续波（FMCW）雷达，包含差拍信号仿真、实测回波读取与观察、测距测速、自由落体加速度估计、高精度测距方法对比以及正弦波调制测距测速。仓库的 <code>Data/.gitignore</code> 忽略了 <code>*.xls</code> 等文件，实测数据没有随仓库提供；因此本文只说明源码中的方法、公式与实现细节，不给出实测结果或误差数值。</p>
+<h2 id="实验背景与仓库结构">实验背景与仓库结构
+</h2><p>FMCW 雷达发射频率随时间线性扫频的连续波，回波相对发射信号存在往返时延 $\tau=2R/c$；发射频率与回波频率混频得到差拍信号，差拍频率与目标距离相关。若采用三角波调制，上升沿与下降沿的扫频斜率相反，目标径向速度产生的多普勒频移在两个扫频区间上符号相反，因此可用上下扫频的差拍频率分别估计距离和速度。</p>
+<p>Job4 针对自由落体目标，回波多普勒频率随时间近似线性变化；在观测时间较长或加速度较大时，单一频谱峰会发生展宽。仓库中的 <code>Job4_estimateG2.m</code> 采用“CZT 中心速度估计 + 速度-加速度二维匹配滤波器组 + <code>fminsearch</code> 连续细化”的两阶段方案。仓库另有 <code>Job4_estimateG.m</code>（分段 Capon 频率估计 + 速度线性拟合的 G 版本），本文的 Job4 主体按 <code>Job4_estimateG2.m</code> 展开。</p>
+<p>仓库文件与实验对应关系如下：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>实验</th>
+          <th>源码文件</th>
+          <th>使用的数据文件（<code>Data/</code>）</th>
+          <th>主要内容</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Job1</td>
+          <td><a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job1_simulate.m"  target="_blank" rel="noopener"
+    >Job1_simulate.m</a></td>
+          <td>无（仿真）</td>
+          <td>三角波 FMCW 差拍信号仿真</td>
+      </tr>
+      <tr>
+          <td>Job2</td>
+          <td><a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job2_drawStationaryTargetSignal.m"  target="_blank" rel="noopener"
+    >Job2_drawStationaryTargetSignal.m</a>、<a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job2_draw2TargetsSignal.m"  target="_blank" rel="noopener"
+    >Job2_draw2TargetsSignal.m</a>、<a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job2_drawMoveTargetSignal.m"  target="_blank" rel="noopener"
+    >Job2_drawMoveTargetSignal.m</a></td>
+          <td><code>5mTriangleWave.xls</code>、<code>10mTriangleWave.xls</code>、<code>15mTriangleWave.xls</code>；<code>0.3mdist.xls</code>、<code>10mdist.xls</code>；<code>lowSpeed.xls</code>、<code>highSpeed.xls</code></td>
+          <td>静止目标、两目标与移动目标的调制信号和 I/Q 回波观察</td>
+      </tr>
+      <tr>
+          <td>Job3</td>
+          <td><a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job3_drawDist.m"  target="_blank" rel="noopener"
+    >Job3_drawDist.m</a>、<a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job3_drawVel.m"  target="_blank" rel="noopener"
+    >Job3_drawVel.m</a>、<a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job3_draw2Targets.m"  target="_blank" rel="noopener"
+    >Job3_draw2Targets.m</a>、<a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job3_triangleWaveFFT.m"  target="_blank" rel="noopener"
+    >Job3_triangleWaveFFT.m</a>、<a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job3_sineWaveFFT.m"  target="_blank" rel="noopener"
+    >Job3_sineWaveFFT.m</a></td>
+          <td><code>5mTriangleWave.xls</code>、<code>10mTriangleWave.xls</code>、<code>15mTriangleWave.xls</code>；<code>lowSpeed.xls</code>、<code>highSpeed.xls</code>；<code>0.3mdist.xls</code>、<code>10mdist.xls</code></td>
+          <td>三角波调制下的测距、上下扫频速度估计与 FFT 对比</td>
+      </tr>
+      <tr>
+          <td>Job4</td>
+          <td><a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job4_estimateG2.m"  target="_blank" rel="noopener"
+    >Job4_estimateG2.m</a>（另有 <a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job4_estimateG.m"  target="_blank" rel="noopener"
+    >Job4_estimateG.m</a>）</td>
+          <td><code>freeFall.xls</code></td>
+          <td>自由落体加速度估计；本文采用 G2 版本</td>
+      </tr>
+      <tr>
+          <td>Job5</td>
+          <td><a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job5_FFTFT.m"  target="_blank" rel="noopener"
+    >Job5_FFTFT.m</a>、<a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job5_SME.m"  target="_blank" rel="noopener"
+    >Job5_SME.m</a>、<a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job5_chirpZ.m"  target="_blank" rel="noopener"
+    >Job5_chirpZ.m</a>、<a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job5_zoomFFT.m"  target="_blank" rel="noopener"
+    >Job5_zoomFFT.m</a></td>
+          <td>无（仿真）</td>
+          <td>15m 目标距离仿真与四种高精度测距方法对比</td>
+      </tr>
+      <tr>
+          <td>Job6</td>
+          <td><a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/Job6_drawDist.m"  target="_blank" rel="noopener"
+    >Job6_drawDist.m</a></td>
+          <td><code>5mSineWave.xls</code>、<code>10mSineWave.xls</code>、<code>15mSineWave.xls</code></td>
+          <td>正弦波调制回波的测距与测速</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>公共的数据读取类 <a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/dataloader.m"  target="_blank" rel="noopener"
+    >dataloader.m</a> 被 Job2、Job3、Job4、Job6 复用，其 <code>signal1</code>–<code>signal3</code> 在后续脚本中分别作为 I 路、Q 路和调制（三角波/正弦波）信号使用。</p>
+<h2 id="job1三角波-fmcw-差拍信号仿真">Job1：三角波 FMCW 差拍信号仿真
+</h2><p><code>Job1_simulate.m</code> 用解析的三角波调频规律直接生成差拍信号，不依赖外部数据文件。仿真参数如下：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>参数</th>
+          <th>代码变量</th>
+          <th>取值</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>调制频率</td>
+          <td><code>fm</code></td>
+          <td>300 Hz</td>
+      </tr>
+      <tr>
+          <td>扫频带宽</td>
+          <td><code>B</code></td>
+          <td>200 MHz</td>
+      </tr>
+      <tr>
+          <td>采样率</td>
+          <td><code>fs</code></td>
+          <td>250 kHz</td>
+      </tr>
+      <tr>
+          <td>光速</td>
+          <td><code>c</code></td>
+          <td>$3\times 10^8$ m/s</td>
+      </tr>
+      <tr>
+          <td>目标距离</td>
+          <td><code>R</code></td>
+          <td>2 m</td>
+      </tr>
+      <tr>
+          <td>初始相位</td>
+          <td><code>init_phase</code></td>
+          <td>$\pi/6$ rad</td>
+      </tr>
+      <tr>
+          <td>直流偏置</td>
+          <td><code>V_dc</code></td>
+          <td>2.5</td>
+      </tr>
+      <tr>
+          <td>信号幅度</td>
+          <td><code>A</code></td>
+          <td>1.0</td>
+      </tr>
+      <tr>
+          <td>时间单位</td>
+          <td><code>time_unit</code></td>
+          <td>4 µs</td>
+      </tr>
+      <tr>
+          <td>仿真周期数</td>
+          <td><code>simulate_cycle</code></td>
+          <td>2000</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>脚本令 <code>total_time = simulate_cycle * time_unit</code>（8 ms），时间轴为 <code>t = 0 : 1/fs : total_time</code>（共 2001 个采样点），调制信号取幅值归一化到 $[0,1]$ 的三角波：</p>
+$$
+m(t)=\operatorname{sawtooth}(2\pi f_m t,\,0.5)\times 0.5+0.5 .
+$$<p>三角波每半个周期上升或下降一次，线性段的斜率为 $\pm 2f_m$。发射和接收的瞬时频率分别为</p>
+$$
+f_{\mathrm{Tx}}(t)=B\,m(t),\qquad
+f_{\mathrm{Rx}}(t)=B\,m(t-\tau),\qquad
+\tau=\frac{2R}{c}.
+$$<p>差拍频率定义为两者之差：</p>
+$$
+f_b(t)=f_{\mathrm{Tx}}(t)-f_{\mathrm{Rx}}(t)
+      =B\left[m(t)-m(t-\tau)\right].
+$$<p>在三角波的线性段上，$m(t)-m(t-\tau)\approx \pm 2f_m\tau$，于是</p>
+$$
+|f_b(t)|\approx 2Bf_m\tau=\frac{4Bf_mR}{c},
+\qquad
+R=\frac{c\,f_b}{4Bf_m}.
+$$<p>也就是说，三角波调制下同一距离的差拍频率在上升沿与下降沿大小相同、符号相反。代入脚本参数 $B=200$ MHz、$f_m=300$ Hz、$R=2$ m，可得 $\tau=2R/c\approx 13.3$ ns、$|f_b|\approx 1.6$ kHz；这是由仿真参数直接算出的值，不是实测数据。</p>
+<p>脚本不直接对差拍频率做正余弦，而是对差拍频率做数值积分得到差拍相位，再生成带直流偏置的实信号：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">m_t</span> <span class="p">=</span> <span class="p">@(</span><span class="n">t</span><span class="p">)</span> <span class="n">sawtooth</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="nb">pi</span> <span class="o">*</span> <span class="n">fm</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">;</span> <span class="c">% 三角波调制</span>
+</span></span><span class="line"><span class="cl"><span class="n">tau</span> <span class="p">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">R</span> <span class="o">/</span> <span class="n">c</span><span class="p">;</span>                    <span class="c">% 往返时延</span>
+</span></span><span class="line"><span class="cl"><span class="n">Freq_Tx</span> <span class="p">=</span> <span class="n">B</span> <span class="o">*</span> <span class="n">m_t</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>               <span class="c">% 发射信号瞬时频率</span>
+</span></span><span class="line"><span class="cl"><span class="n">Freq_Rx</span> <span class="p">=</span> <span class="n">B</span> <span class="o">*</span> <span class="n">m_t</span><span class="p">(</span><span class="n">t</span> <span class="o">-</span> <span class="n">tau</span><span class="p">);</span>         <span class="c">% 接收信号瞬时频率</span>
+</span></span><span class="line"><span class="cl"><span class="n">Freq_beat</span> <span class="p">=</span> <span class="n">Freq_Tx</span> <span class="o">-</span> <span class="n">Freq_Rx</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">Phase_beat</span> <span class="p">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">pi</span> <span class="o">*</span> <span class="n">cumtrapz</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">Freq_beat</span><span class="p">)</span> <span class="o">+</span> <span class="n">init_phase</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">signal</span> <span class="p">=</span> <span class="n">V_dc</span> <span class="o">+</span> <span class="n">A</span> <span class="o">*</span> <span class="nb">cos</span><span class="p">(</span><span class="n">Phase_beat</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>其中 <code>cumtrapz(t, Freq_beat)</code> 对差拍频率做累积梯形积分，乘以 $2\pi$ 并加上初相 <code>init_phase</code> 后得到相位 $\varphi_b(t)=2\pi\int f_b(t)\mathrm{d}t+\varphi_0$，最终信号为 <code>V_dc + A*cos(Phase_beat)</code>。在三角波顶点及回波延迟对应的换向瞬间，$m(t)-m(t-\tau)$ 会经历短暂的符号切换，因此差拍信号在每段内的频率符号交替；命令最后绘制的是实差拍信号，横轴按 <code>time_unit</code> 归一化。</p>
+<p><img src="/p/95757f/fmcw-principle.png"
+	width="1500"
+	height="860"
+	srcset="/p/95757f/fmcw-principle_hu_669b0bc6287b051d.png 480w, /p/95757f/fmcw-principle_hu_c82b5fbddd0fbbcd.png 1024w"
+	loading="lazy"
+	
+		alt="三角波调频 FMCW 发射/回波频率与差拍频率示意（按 Job1 参数绘制，非实测数据）"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="174"
+		data-flex-basis="418px"
+	
+></p>
+<h2 id="job2回波数据读取与观察">Job2：回波数据读取与观察
+</h2><h3 id="dataloader-数据读取类">dataloader 数据读取类
+</h3><p><a class="link" href="https://github.com/detail47/SignalProcExp/blob/main/dataloader.m"  target="_blank" rel="noopener"
+    >dataloader.m</a> 是一个 <code>handle</code> 类，封装了采样频率解析、四列信号读取、重采样、绘图和按时间裁剪等方法：</p>
+<ul>
+<li><code>read_fs(path)</code>：用 <code>readcell</code> 读取数据文件，取单元格 <code>data{2,4}</code> 中的采样频率字符串，通过 <code>regexp</code> 拆分数值和单位；支持 <code>hz</code>、<code>khz</code>、<code>mhz</code>（统一转为小写）并分别乘以 $1$、$10^3$、$10^6$ 得到 <code>fs</code>（Hz）。无法解析或单位未知时报错。</li>
+<li><code>read_data(path, fs)</code>：用 <code>readtable(path, 'ReadVariableNames', false)</code> 按数值矩阵读入四列，<code>N = height(data)</code>，生成列向量 <code>time = (0:N-1)' / fs</code>，并把 <code>Var1</code>–<code>Var4</code> 依次存入 <code>signal1</code>–<code>signal4</code>。</li>
+<li><code>resample(new_fs)</code>：以 <code>resample(signal, new_fs, old_fs)</code> 对四路信号重采样，再按新的采样率重建 <code>time</code>。</li>
+<li><code>plot_signals()</code>：把四路信号画成四个子图，并使用四路信号共同的最小值、最大值统一纵轴范围。</li>
+<li><code>cut_signal(start_time, end_time)</code>：默认从 0 截到最后一个时间点，先检查时间范围是否有效，再用逻辑索引保留 <code>time &gt;= start_time &amp; time &lt;= end_time</code> 的采样点，同时裁剪四路信号。</li>
+</ul>
+<p>读取与裁剪的核心实现如下：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">N</span> <span class="p">=</span> <span class="n">height</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">obj</span><span class="p">.</span><span class="n">time</span> <span class="p">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">N</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">&#39;</span> <span class="o">/</span> <span class="n">fs</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">obj</span><span class="p">.</span><span class="n">signal1</span> <span class="p">=</span> <span class="n">data</span><span class="p">.</span><span class="n">Var1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">obj</span><span class="p">.</span><span class="n">signal2</span> <span class="p">=</span> <span class="n">data</span><span class="p">.</span><span class="n">Var2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">obj</span><span class="p">.</span><span class="n">signal3</span> <span class="p">=</span> <span class="n">data</span><span class="p">.</span><span class="n">Var3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">obj</span><span class="p">.</span><span class="n">signal4</span> <span class="p">=</span> <span class="n">data</span><span class="p">.</span><span class="n">Var4</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c">% cut_signal 中按时间范围裁剪</span>
+</span></span><span class="line"><span class="cl"><span class="n">idx</span> <span class="p">=</span> <span class="n">obj</span><span class="p">.</span><span class="n">time</span> <span class="o">&gt;</span><span class="p">=</span> <span class="n">start_time</span> <span class="o">&amp;</span> <span class="n">obj</span><span class="p">.</span><span class="n">time</span> <span class="o">&lt;</span><span class="p">=</span> <span class="n">end_time</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">obj</span><span class="p">.</span><span class="n">time</span> <span class="p">=</span> <span class="n">obj</span><span class="p">.</span><span class="n">time</span><span class="p">(</span><span class="n">idx</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">obj</span><span class="p">.</span><span class="n">signal1</span> <span class="p">=</span> <span class="n">obj</span><span class="p">.</span><span class="n">signal1</span><span class="p">(</span><span class="n">idx</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">obj</span><span class="p">.</span><span class="n">signal2</span> <span class="p">=</span> <span class="n">obj</span><span class="p">.</span><span class="n">signal2</span><span class="p">(</span><span class="n">idx</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">obj</span><span class="p">.</span><span class="n">signal3</span> <span class="p">=</span> <span class="n">obj</span><span class="p">.</span><span class="n">signal3</span><span class="p">(</span><span class="n">idx</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">obj</span><span class="p">.</span><span class="n">signal4</span> <span class="p">=</span> <span class="n">obj</span><span class="p">.</span><span class="n">signal4</span><span class="p">(</span><span class="n">idx</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="job2-的三组观察脚本">Job2 的三组观察脚本
+</h3><p>Job2 的三个脚本都先用 <code>dataloader</code> 读取对应的 <code>.xls</code> 文件，再调用 <code>cut_signal(0, 8e-3)</code> 截取前 8 ms，并绘制三个子图：<code>signal3</code>（调制信号）、<code>signal1</code>（I 路）和 <code>signal2</code>（Q 路）。各脚本的数据与绘图内容如下：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>脚本</th>
+          <th>数据文件</th>
+          <th>图形含义</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>Job2_drawStationaryTargetSignal.m</code></td>
+          <td><code>5mTriangleWave.xls</code>、<code>10mTriangleWave.xls</code>、<code>15mTriangleWave.xls</code></td>
+          <td>5 m、10 m、15 m 静止目标的调制信号、I、Q 回波</td>
+      </tr>
+      <tr>
+          <td><code>Job2_draw2TargetsSignal.m</code></td>
+          <td><code>0.3mdist.xls</code>、<code>10mdist.xls</code></td>
+          <td>两目标（0.3 m 间距与 10 m）的调制信号、I、Q 回波</td>
+      </tr>
+      <tr>
+          <td><code>Job2_drawMoveTargetSignal.m</code></td>
+          <td><code>lowSpeed.xls</code>、<code>highSpeed.xls</code></td>
+          <td>慢速和快速移动目标的调制信号、I、Q 回波</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>这些脚本主要提供回波时域波形观察入口；仓库没有附带实测数据文件，因此无法从仓库直接复现原始波形图。</p>
+<h2 id="job3三角波调制下的测距与测速">Job3：三角波调制下的测距与测速
+</h2><p>Job3 在三角波调制回波上完成距离和速度估计。<code>Job3_drawDist.m</code> 对 5 m/10 m/15 m 数据调用 <code>calcDist</code>；<code>Job3_drawVel.m</code> 对慢速/快速目标数据调用 <code>calcVel</code>；<code>Job3_draw2Targets.m</code> 绘制 0.3 m 与 10 m 两目标频谱；<code>Job3_sineWaveFFT.m</code> 和 <code>Job3_triangleWaveFFT.m</code> 则仿真比较正弦波与三角波的 FFT。</p>
+<h3 id="复信号频谱与去直流">复信号频谱与去直流
+</h3><p>脚本先把 I/Q 两路合成为复信号 $s=I+jQ$，减去均值去除直流，再做 <code>fft</code> 与 <code>fftshift</code>。频率轴取</p>
+$$
+f(k)=\left(-\frac{N}{2}: \frac{N}{2}-1\right)\frac{F_s}{N},
+$$<p>对应零频居中、正负频率对称的双边谱。<code>reduceFreq(x, fs, target_freq, bandwidth)</code> 在频域把 $[\text{target}-\text{bandwidth}/2,\ \text{target}+\text{bandwidth}/2]$ 以及对应的负频率区间置零，再经 <code>ifft(ifftshift(X))</code> 回到时域。脚本中对调制信号频率附近使用 <code>suppress_bandwidth = 200</code> Hz 的抑制带（即 $\pm 100$ Hz），用于去除回波中与调制信号同频的分量。</p>
+<h3 id="距离估计">距离估计
+</h3><p>在 <code>calcDist</code> 中，输入 <code>data</code> 的 <code>signal1</code>、<code>signal2</code> 分别作为 I/Q 路，<code>signal3</code> 作为调制信号 <code>in</code>。处理流程为：</p>
+<ol>
+<li>对 <code>in</code> 和复信号 <code>out</code> 分别去直流；</li>
+<li>对调制信号 <code>in</code> 做 FFT，最大谱峰对应的频率取绝对值得到 <code>freq_in</code>（三角波调制频率，即 $f_m$）；</li>
+<li>在复信号频谱中把 <code>freq_in</code> 附近 $\pm 100$ Hz 的范围置零后求最大谱峰，取绝对值得到差拍频率 <code>freq_out</code>；</li>
+<li>由调制信号峰峰值计算扫频带宽 $B=K(\max(\text{in})-\min(\text{in}))$，其中代码注释给出 $K=87.0935$ MHz/V，即 $87.0935\times10^6$ Hz/V；</li>
+<li>令 <code>T = 1/freq_in</code>，按三角波 FMCW 公式计算距离。</li>
+</ol>
+<p>关键计算为：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">C</span> <span class="p">=</span> <span class="mf">3e8</span><span class="p">;</span>              <span class="c">% 光速</span>
+</span></span><span class="line"><span class="cl"><span class="n">K</span> <span class="p">=</span> <span class="mf">87.0935e6</span><span class="p">;</span>        <span class="c">% 87.0935 MHz/V</span>
+</span></span><span class="line"><span class="cl"><span class="n">T</span> <span class="p">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">freq_in</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">B</span> <span class="p">=</span> <span class="n">K</span> <span class="o">*</span> <span class="p">(</span><span class="n">max</span><span class="p">(</span><span class="n">in</span><span class="p">)</span> <span class="o">-</span> <span class="n">min</span><span class="p">(</span><span class="n">in</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">R</span> <span class="p">=</span> <span class="p">(</span><span class="n">C</span> <span class="o">*</span> <span class="n">freq_out</span> <span class="o">*</span> <span class="n">T</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">B</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>它对应公式</p>
+$$
+R=\frac{c\,f_{\text{out}}\,T}{4B},\qquad T=\frac{1}{f_m},
+$$<p>与 Job1 中推导的 $R=c f_b/(4Bf_m)$ 一致。<code>reduceFreq</code> 先抑制调制频率分量，是为了避免回波中与调制信号同频的分量被误选为差拍峰。脚本会打印 5 m、10 m、15 m 三个目标的距离计算结果，并绘制抑制调制频率后的频谱（横轴范围为 $\pm 5\times10^4$ Hz）。</p>
+<h3 id="上下扫频分离与速度估计">上下扫频分离与速度估计
+</h3><p><code>Job3_drawVel.m</code> 中的 <code>calcVel</code> 在距离估计流程之外，还分离三角波的上升沿和下降沿分别求差拍频率：</p>
+<ol>
+<li>对调制信号 <code>in</code> 去除直流后做 FFT，最大谱峰对应频率为 <code>freq_in</code>；由同一 FFT 的峰值位置和相位角，<code>getTriangleEdges(in)</code> 估计每个周期上升段和下降段的起止采样索引；</li>
+<li>对每个周期，分别取出 <code>out_raise</code> 和 <code>out_fall</code> 两段复信号，各自去均值、做 FFT，并在各自频谱中抑制 <code>freq_in</code> 附近 $\pm 100$ Hz 的调制频率分量；</li>
+<li>取两段频谱的最大峰频率（代码中取绝对值）得到 <code>freq_out_r</code> 和 <code>freq_out_f</code>；</li>
+<li>计算两段的平均频率与频率差：</li>
+</ol>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">avg_freq_out</span> <span class="p">=</span> <span class="p">(</span><span class="n">freq_out_f</span> <span class="o">+</span> <span class="n">freq_out_r</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">diff_freq_out</span> <span class="p">=</span> <span class="n">freq_out_f</span> <span class="o">-</span> <span class="n">freq_out_r</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">dist</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="p">=</span> <span class="p">(</span><span class="n">C</span> <span class="o">*</span> <span class="n">avg_freq_out</span> <span class="o">*</span> <span class="n">T</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">B</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">vel</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>  <span class="p">=</span> <span class="p">(</span><span class="n">C</span> <span class="o">*</span> <span class="n">diff_freq_out</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">FC</span><span class="p">);</span>   <span class="c">% FC = 24e9</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>其中 <code>T = 1/freq_in</code>，$F_c=24$ GHz。其原理是：对三角波上下扫频，距离对应的差拍项符号相同，而速度对应的多普勒项符号相反。若把上升沿、下降沿差拍频率分别记为 $f_{\text{rise}}$ 和 $f_{\text{fall}}$，则距离项由两者平均得到，速度项由两者之差得到：</p>
+$$
+f_{\text{rise}}=f_R-f_D,\qquad f_{\text{fall}}=f_R+f_D,
+$$$$
+f_R=\frac{f_{\text{rise}}+f_{\text{fall}}}{2},\qquad
+f_{\text{fall}}-f_{\text{rise}}=2f_D.
+$$<p>雷达多普勒频率 $f_D=2vF_c/c$，于是</p>
+$$
+v=\frac{c\,(f_{\text{fall}}-f_{\text{rise}})}{4F_c}.
+$$<p>代码中 <code>diff_freq_out = freq_out_f - freq_out_r</code> 正是下降沿与上升沿峰值频率之差，并按该式换算速度。脚本对多个调制周期分别计算 <code>dist</code> 和 <code>vel</code>，打印各自的平均值。</p>
+<p><code>getTriangleEdges</code> 通过调制信号主峰频率 <code>freq_peak</code> 与相位 <code>angle_peak</code> 推算每周期边沿位置，并用半周期点数构造每个上升/下降区间，最后剔除起点小于 1 或终点超出采样点数的区间。因为 <code>calcVel</code> 取 <code>period_num = min(size(raise_edges,1), size(fall_edges,1))</code>，上升和下降区间按较短的一侧配对。</p>
+<h3 id="正弦波与三角波-fft-对比">正弦波与三角波 FFT 对比
+</h3><p><code>Job3_sineWaveFFT.m</code> 与 <code>Job3_triangleWaveFFT.m</code> 使用相同的仿真参数 <code>Amp = 2</code>、<code>Bias = 1.5</code>、<code>Freq = 300</code> Hz、<code>FS = 250e3</code> Hz、<code>N = 4096</code>，时间轴 <code>t = (0:N-1)/FS</code>，频率轴 <code>(-N/2:N/2-1)*(FS/N)</code>，对去均值后的信号做 <code>fftshift(fft(...))</code> 并绘制时域波形和幅频图：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="c">% Job3_sineWaveFFT.m</span>
+</span></span><span class="line"><span class="cl"><span class="n">fx</span> <span class="p">=</span> <span class="p">@(</span><span class="n">t</span><span class="p">)</span> <span class="n">Amp</span><span class="o">*</span><span class="nb">sin</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="n">Freq</span><span class="o">*</span><span class="n">t</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">Bias</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="c">% Job3_triangleWaveFFT.m</span>
+</span></span><span class="line"><span class="cl"><span class="n">fx</span> <span class="p">=</span> <span class="p">@(</span><span class="n">t</span><span class="p">)</span> <span class="n">Amp</span><span class="o">*</span><span class="n">sawtooth</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="n">Freq</span><span class="o">*</span><span class="n">t</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">Bias</span><span class="p">;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>两者分别用 300 Hz 正弦波和 300 Hz 三角波作对比。源码中 <code>Job3_sineWaveFFT.m</code> 的两个绘图标题仍写作“三角波形信号”和“三角波形信号的FFT(去直流)”，与生成 <code>sin</code> 波形的表达式不一致；这里按源码原样说明，不对其成因作判断。</p>
+<h2 id="job4自由落体加速度估计g2-方案">Job4：自由落体加速度估计（G2 方案）
+</h2><p><code>Job4_estimateG2.m</code> 读取 <code>Data/freeFall.xls</code>，在未知起始速度和加速度的情况下联合估计自由落体目标的观测中点速度 $v$ 与加速度 $a$。其整体流程为：先用 CZT 在粗 FFT 峰附近精细估计观测中点速度，再在一个加速度网格上逐点补偿二次相位、用 CZT 一次算出整个速度网格的匹配功率，最后在二维粗峰附近用 <code>fminsearch</code> 做连续细化。</p>
+<p><img src="/p/95757f/job4-g2-flow.png"
+	width="1500"
+	height="900"
+	srcset="/p/95757f/job4-g2-flow_hu_17518c29d5f8127e.png 480w, /p/95757f/job4-g2-flow_hu_61443bc84b3acfef.png 1024w"
+	loading="lazy"
+	
+		alt="Job4_estimateG2.m 两阶段处理流程示意：CZT 中心速度估计与速度-加速度二维匹配滤波器组（非实测结果）"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="166"
+		data-flex-basis="400px"
+	
+></p>
+<h3 id="数据读取符号约定与信号模型">数据读取、符号约定与信号模型
+</h3><p>脚本先从 <code>dataloader</code> 读取 <code>freeFall.xls</code> 的采样率 <code>FS</code> 和两路信号，并设置 $c=3\times10^8$ m/s、$F_c=24\times10^9$ Hz、$\lambda=c/F_c=0.0125$ m。合成复信号时脚本采用减号：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">signal</span> <span class="p">=</span> <span class="nb">reshape</span><span class="p">(</span><span class="n">free_fall</span><span class="p">.</span><span class="n">signal1</span> <span class="o">-</span> <span class="mi">1</span><span class="nb">j</span> <span class="o">*</span> <span class="n">free_fall</span><span class="p">.</span><span class="n">signal2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">[]);</span>
+</span></span><span class="line"><span class="cl"><span class="n">signal</span> <span class="p">=</span> <span class="n">signal</span> <span class="o">-</span> <span class="n">mean</span><span class="p">(</span><span class="n">signal</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">N</span> <span class="p">=</span> <span class="nb">numel</span><span class="p">(</span><span class="n">signal</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>源码注释说明：本次自由落体实验约定下落为正，使用 $I-jQ$ 可使下落回波对应正多普勒频率。随后脚本检查 <code>N &gt;= 3</code>、样本有限且去均值后能量非零，并构造以观测中点为原点的时间变量：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">t</span> <span class="p">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">N</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">FS</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">t_center</span> <span class="p">=</span> <span class="p">(</span><span class="n">t</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">t</span><span class="p">(</span><span class="k">end</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">tau</span> <span class="p">=</span> <span class="n">t</span> <span class="o">-</span> <span class="n">t_center</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">duration</span> <span class="p">=</span> <span class="n">t</span><span class="p">(</span><span class="k">end</span><span class="p">)</span> <span class="o">-</span> <span class="n">t</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>在观测时间较短、目标近似匀加速运动时，以中点时刻 $t_{\text{center}}$ 为零点，回波的相位模型可写为</p>
+$$
+s(\tau)=A\exp\left(j\frac{4\pi}{\lambda}\left(v\tau+\frac{a\tau^2}{2}\right)\right),
+$$<p>其中 $v$ 为中点速度，$a$ 为加速度，$\lambda$ 为波长。对相位求时间导数可得瞬时多普勒频率</p>
+$$
+f_d(\tau)=\frac{1}{2\pi}\frac{\mathrm{d}\phi}{\mathrm{d}\tau}
+=\frac{2}{\lambda}\left(v+a\tau\right),
+$$<p>常数 $v$ 产生固定多普勒频率，加速度 $a$ 使多普勒频率随 $\tau$ 线性变化，即回波表现为一个线性调频（chirp）信号。用起始时刻速度 $v_0$ 表示时，$v=v_0+a t_{\text{center}}$，所以脚本最后再由中点速度和加速度换算起始速度：</p>
+$$
+v_0=v-a\,t_{\text{center}}.
+$$<h3 id="第一阶段czt-中心速度估计">第一阶段：CZT 中心速度估计
+</h3><p>第一阶段先获得观测中点时刻的多普勒频率，再换算为中心速度。为减小观测时间段两端的影响，脚本采用对称 Hann 窗：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">window</span> <span class="p">=</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="nb">cos</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">N</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">N</span><span class="o">-</span><span class="mi">1</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">windowed_signal</span> <span class="p">=</span> <span class="n">signal</span> <span class="o">.*</span> <span class="n">window</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">fft_freq</span> <span class="p">=</span> <span class="p">(</span><span class="o">-</span><span class="nb">floor</span><span class="p">(</span><span class="n">N</span><span class="o">/</span><span class="mi">2</span><span class="p">):</span><span class="nb">ceil</span><span class="p">(</span><span class="n">N</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">FS</span><span class="o">/</span><span class="n">N</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">fft_power</span> <span class="p">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">fftshift</span><span class="p">(</span><span class="n">fft</span><span class="p">(</span><span class="n">windowed_signal</span><span class="p">)))</span><span class="o">.^</span><span class="mi">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="o">~</span><span class="p">,</span> <span class="n">coarse_idx</span><span class="p">]</span> <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="n">fft_power</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">coarse_freq</span> <span class="p">=</span> <span class="n">fft_freq</span><span class="p">(</span><span class="n">coarse_idx</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>FFT 频率分辨率为 $\Delta f=F_s/N$。CZT 搜索范围以粗峰 <code>coarse_freq</code> 为中心，其半宽和边界设置为：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">accel_limit</span> <span class="p">=</span> <span class="mi">50</span><span class="p">;</span>                  <span class="c">% 加速度范围（m/s^2）</span>
+</span></span><span class="line"><span class="cl"><span class="n">accel_intervals</span> <span class="p">=</span> <span class="nb">ceil</span><span class="p">(</span><span class="n">accel_limit</span> <span class="o">/</span> <span class="n">min</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">lambda</span><span class="o">/</span><span class="p">(</span><span class="mi">10</span><span class="o">*</span><span class="n">duration</span>^<span class="mi">2</span><span class="p">)));</span>
+</span></span><span class="line"><span class="cl"><span class="n">accel_step</span> <span class="p">=</span> <span class="n">accel_limit</span> <span class="o">/</span> <span class="n">accel_intervals</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">freq_resolution</span> <span class="p">=</span> <span class="n">FS</span> <span class="o">/</span> <span class="n">N</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">freq_half_width</span> <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">freq_resolution</span><span class="p">,</span> <span class="c">...</span>
+</span></span><span class="line"><span class="cl">    <span class="p">(</span><span class="mi">2</span><span class="o">/</span><span class="n">lambda</span><span class="p">)</span><span class="o">*</span><span class="n">accel_limit</span><span class="o">*</span><span class="n">duration</span><span class="o">/</span><span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">czt_f_low</span> <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="o">-</span><span class="n">FS</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">coarse_freq</span> <span class="o">-</span> <span class="n">freq_half_width</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">czt_f_high</span> <span class="p">=</span> <span class="n">min</span><span class="p">(</span><span class="n">FS</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">coarse_freq</span> <span class="o">+</span> <span class="n">freq_half_width</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">czt_points</span> <span class="p">=</span> <span class="mi">4097</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">czt_df</span> <span class="p">=</span> <span class="p">(</span><span class="n">czt_f_high</span> <span class="o">-</span> <span class="n">czt_f_low</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">czt_points</span> <span class="o">-</span> <span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">czt_freq</span> <span class="p">=</span> <span class="n">czt_f_low</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">czt_points</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">czt_df</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">czt_spectrum</span> <span class="p">=</span> <span class="n">czt</span><span class="p">(</span><span class="n">windowed_signal</span><span class="p">,</span> <span class="n">czt_points</span><span class="p">,</span> <span class="c">...</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="n">czt_df</span><span class="o">/</span><span class="n">FS</span><span class="p">),</span> <span class="nb">exp</span><span class="p">(</span><span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="n">czt_f_low</span><span class="o">/</span><span class="n">FS</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="o">~</span><span class="p">,</span> <span class="n">center_idx</span><span class="p">]</span> <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">czt_spectrum</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">center_freq</span> <span class="p">=</span> <span class="n">czt_freq</span><span class="p">(</span><span class="n">center_idx</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">center_velocity</span> <span class="p">=</span> <span class="n">lambda</span> <span class="o">*</span> <span class="n">center_freq</span> <span class="o">/</span> <span class="mi">2</span><span class="p">;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这里的设计要点是：</p>
+<ul>
+<li><code>freq_half_width</code> 取 <code>2*freq_resolution</code> 与 $\frac{2}{\lambda}a_{\max}\frac{\text{duration}}{2}$ 的较大者。后者对应在半个观测时长内由最大加速度引起的多普勒频率变化，前者覆盖 FFT 粗峰的栅格误差；搜索上下限再限制在 $\pm F_s/2$ 内。</li>
+<li><code>czt</code> 在 <code>czt_f_low</code> 到 <code>czt_f_high</code> 之间取 $4097$ 个等间隔频率点，相当于在粗峰附近以比 FFT 栅格更细的频率步进计算 DTFT 采样值，峰值位置 <code>center_freq</code> 的分辨率由 <code>czt_df</code> 决定。</li>
+<li>得到多普勒频率后，由 $f_d=2v/\lambda$ 得中心速度 $v=\lambda f_d/2$，即 <code>center_velocity = lambda * center_freq / 2</code>。</li>
+</ul>
+<p>脚本随后绘制该阶段结果：横轴为 $\lambda f/2$（速度，m/s），纵轴为相对峰值功率 $10\log_{10}(P/P_{\max})$（dB），并用虚线标出 <code>center_velocity</code>。</p>
+<h3 id="第二阶段速度-加速度二维匹配滤波器组">第二阶段：速度-加速度二维匹配滤波器组
+</h3><h4 id="匹配滤波功率">匹配滤波功率
+</h4><p>加速度会使回波相位在观测时间内出现二次项；如果仍只按单一频率做匹配，加速度能量会在速度维上扩散。第二阶段把中点速度和加速度同时作为参数，构造二维匹配滤波器组。对候选参数 $(v,a)$，模板取</p>
+$$
+t_{v,a}(\tau)=\exp\left(j\frac{4\pi}{\lambda}\left(v\tau+\frac{a\tau^2}{2}\right)\right),
+$$<p>归一化匹配功率定义为</p>
+$$
+P(v,a)=\frac{\left|\sum_n s[n]\,t_{v,a}^*(\tau_n)\right|^2}
+{N\sum_n |s[n]|^2}.
+$$<p>由于 $|t_{v,a}(\tau)|=1$，分母中的 $N\sum_n|s[n]|^2$ 是固定的归一化因子，二维功率图上的峰位就是匹配得分最高的 $(v,a)$。源码中直接求最大匹配功率对应的网格位置：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="p">[</span><span class="n">peak_power</span><span class="p">,</span> <span class="n">peak_idx</span><span class="p">]</span> <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="n">filter_power</span><span class="p">(:));</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="n">accel_idx</span><span class="p">,</span> <span class="n">velocity_idx</span><span class="p">]</span> <span class="p">=</span> <span class="nb">ind2sub</span><span class="p">(</span><span class="nb">size</span><span class="p">(</span><span class="n">filter_power</span><span class="p">),</span> <span class="n">peak_idx</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">velocity_est</span> <span class="p">=</span> <span class="n">velocity_grid</span><span class="p">(</span><span class="n">velocity_idx</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">accel_est</span> <span class="p">=</span> <span class="n">accel_grid</span><span class="p">(</span><span class="n">accel_idx</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="网格与搜索范围">网格与搜索范围
+</h4><p>匹配滤波器组在离散网格上计算。相关参数设置为：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">velocity_resolution</span> <span class="p">=</span> <span class="n">lambda</span> <span class="o">*</span> <span class="n">freq_resolution</span> <span class="o">/</span> <span class="mi">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">velocity_half_width</span> <span class="p">=</span> <span class="n">accel_limit</span><span class="o">*</span><span class="n">duration</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">velocity_resolution</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">velocity_low</span>  <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="o">-</span><span class="n">lambda</span><span class="o">*</span><span class="n">FS</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="n">center_velocity</span> <span class="o">-</span> <span class="n">velocity_half_width</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">velocity_high</span> <span class="p">=</span> <span class="n">min</span><span class="p">(</span> <span class="n">lambda</span><span class="o">*</span><span class="n">FS</span><span class="o">/</span><span class="mi">4</span><span class="p">,</span> <span class="n">center_velocity</span> <span class="o">+</span> <span class="n">velocity_half_width</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">velocity_points</span> <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="nb">ceil</span><span class="p">((</span><span class="n">velocity_high</span><span class="o">-</span><span class="n">velocity_low</span><span class="p">)</span> <span class="o">/</span> <span class="c">...</span>
+</span></span><span class="line"><span class="cl">    <span class="p">(</span><span class="n">velocity_resolution</span><span class="o">/</span><span class="mi">16</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">velocity_grid</span> <span class="p">=</span> <span class="nb">linspace</span><span class="p">(</span><span class="n">velocity_low</span><span class="p">,</span> <span class="n">velocity_high</span><span class="p">,</span> <span class="n">velocity_points</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">accel_grid</span> <span class="p">=</span> <span class="nb">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">accel_limit</span><span class="p">,</span> <span class="n">accel_limit</span><span class="p">,</span> <span class="mi">2</span><span class="o">*</span><span class="n">accel_intervals</span><span class="o">+</span><span class="mi">1</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>其中：</p>
+<ul>
+<li>速度分辨率由频率分辨率换算得到：<code>velocity_resolution = λ * (FS/N) / 2</code>，对应 $f_d=2v/\lambda$。</li>
+<li>速度搜索半宽为 $\frac{a_{\max}\cdot\text{duration}}{2}+2\Delta v$：前半部分覆盖半个观测时间内由最大加速度产生的速度变化，后两项速度分辨率用于留出粗搜索余量；上下限再限制在 $\pm \lambda F_s/4$ 内，对应多普勒频率范围 $\pm F_s/2$。</li>
+<li><code>velocity_grid</code> 的点距为 <code>velocity_resolution/16</code>，即速度网格比 FFT 对应的速度分辨率细 16 倍；<code>velocity_points</code> 至少为 3，保证后续可以用前两个网格点构造 <code>matched_df</code>。</li>
+<li>加速度网格从 $-50$ 到 $50$ m/s²，共 <code>2*accel_intervals+1</code> 个点，步长正好为 <code>accel_step</code>。</li>
+</ul>
+<h4 id="逐加速度补偿与-czt-速度扫描">逐加速度补偿与 CZT 速度扫描
+</h4><p>如果对每个 $(v,a)$ 都独立计算相关，二维网格的计算量较大。脚本利用模板的相位结构，把二维搜索拆成“加速度循环 + 每次用 CZT 算出全部速度网格”：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">matched_f_low</span> <span class="p">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">velocity_grid</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="n">lambda</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">matched_df</span> <span class="p">=</span> <span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">velocity_grid</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">-</span><span class="n">velocity_grid</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">/</span><span class="n">lambda</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">matched_w</span> <span class="p">=</span> <span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="n">matched_df</span><span class="o">/</span><span class="n">FS</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">matched_start</span> <span class="p">=</span> <span class="nb">exp</span><span class="p">(</span><span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="n">matched_f_low</span><span class="o">/</span><span class="n">FS</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">signal_energy</span> <span class="p">=</span> <span class="n">sum</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">signal</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">filter_power</span> <span class="p">=</span> <span class="nb">zeros</span><span class="p">(</span><span class="nb">numel</span><span class="p">(</span><span class="n">accel_grid</span><span class="p">),</span> <span class="n">velocity_points</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">ia</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="nb">numel</span><span class="p">(</span><span class="n">accel_grid</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">accel</span> <span class="p">=</span> <span class="n">accel_grid</span><span class="p">(</span><span class="n">ia</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">compensated_signal</span> <span class="p">=</span> <span class="n">signal</span> <span class="o">.*</span> <span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="n">accel</span><span class="o">/</span><span class="n">lambda</span><span class="o">*</span><span class="n">tau</span><span class="o">.^</span><span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">matched_output</span> <span class="p">=</span> <span class="n">czt</span><span class="p">(</span><span class="n">compensated_signal</span><span class="p">,</span> <span class="n">velocity_points</span><span class="p">,</span> <span class="c">...</span>
+</span></span><span class="line"><span class="cl">        <span class="n">matched_w</span><span class="p">,</span> <span class="n">matched_start</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">filter_power</span><span class="p">(</span><span class="n">ia</span><span class="p">,</span> <span class="p">:)</span> <span class="p">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">matched_output</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">N</span><span class="o">*</span><span class="n">signal_energy</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>对于固定的加速度 $a$，先对信号乘以 $\exp(-j2\pi a\tau^2/\lambda)$ 补偿模板中的二次相位；补偿后的共轭匹配相关只剩速度对应的线性相位，而速度网格 $v$ 与多普勒频率 $f=2v/\lambda$ 一一对应，因此可用一次 CZT 在整段速度网格上算出该加速度对应的所有匹配值。匹配滤波器组中使用的采样时刻与前面的 <code>tau</code> 存在一个细节：</p>
+<ul>
+<li>脚本的 CZT 对 <code>compensated_signal</code> 从样本索引 $n=0$ 开始计算，对应时间 $t_n=n/F_s$；</li>
+<li>模板中的时间变量是 $\tau_n=t_n-t_{\text{center}}$，两者相差常量 $t_{\text{center}}$；</li>
+<li>因此用 $t_n$ 代替 $\tau_n$ 进行线性项的匹配时，仅多出与速度 $v$ 有关的常相位 $\exp(-j4\pi v t_{\text{center}}/\lambda)$，它不随样本 $n$ 变化，求模平方后不影响匹配功率和峰值位置。二次相位补偿项则直接使用 <code>tau.^2</code>。</li>
+</ul>
+<h4 id="fminsearch-连续细化与输出">fminsearch 连续细化与输出
+</h4><p>二维网格峰值确定后，脚本以该粗峰为中心，在两个网格步长的范围内做连续优化：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">grid_peak</span> <span class="p">=</span> <span class="p">[</span><span class="n">velocity_est</span><span class="p">,</span> <span class="n">accel_est</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="n">grid_step</span> <span class="p">=</span> <span class="p">[</span><span class="n">velocity_grid</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">-</span><span class="n">velocity_grid</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">accel_step</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="n">lower</span> <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="n">grid_peak</span> <span class="o">-</span> <span class="mi">2</span><span class="o">*</span><span class="n">grid_step</span><span class="p">,</span> <span class="p">[</span><span class="n">velocity_low</span><span class="p">,</span> <span class="o">-</span><span class="n">accel_limit</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl"><span class="n">upper</span> <span class="p">=</span> <span class="n">min</span><span class="p">(</span><span class="n">grid_peak</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">grid_step</span><span class="p">,</span> <span class="p">[</span><span class="n">velocity_high</span><span class="p">,</span>  <span class="n">accel_limit</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl"><span class="n">params</span> <span class="p">=</span> <span class="p">@(</span><span class="n">u</span><span class="p">)</span> <span class="n">min</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">max</span><span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="n">grid_peak</span> <span class="o">+</span> <span class="p">(</span><span class="n">u</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.*</span><span class="n">grid_step</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">match_power</span> <span class="p">=</span> <span class="p">@(</span><span class="n">x</span><span class="p">)</span> <span class="nb">abs</span><span class="p">(</span><span class="n">sum</span><span class="p">(</span><span class="n">signal</span> <span class="o">.*</span> <span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">4</span><span class="o">*</span><span class="nb">pi</span><span class="o">/</span><span class="n">lambda</span> <span class="o">*</span> <span class="c">...</span>
+</span></span><span class="line"><span class="cl">    <span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">tau</span> <span class="o">+</span> <span class="n">x</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="n">tau</span><span class="o">.^</span><span class="mi">2</span><span class="o">/</span><span class="mi">2</span><span class="p">))))</span>^<span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">N</span><span class="o">*</span><span class="n">signal_energy</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">u_opt</span> <span class="p">=</span> <span class="n">fminsearch</span><span class="p">(@(</span><span class="n">u</span><span class="p">)</span> <span class="o">-</span><span class="n">match_power</span><span class="p">(</span><span class="n">params</span><span class="p">(</span><span class="n">u</span><span class="p">)),</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl"><span class="n">refined</span> <span class="p">=</span> <span class="n">params</span><span class="p">(</span><span class="n">u_opt</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">refined_power</span> <span class="p">=</span> <span class="n">match_power</span><span class="p">(</span><span class="n">refined</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="n">refined_power</span> <span class="o">&gt;</span> <span class="n">peak_power</span>
+</span></span><span class="line"><span class="cl">    <span class="n">velocity_est</span> <span class="p">=</span> <span class="n">refined</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">accel_est</span>  <span class="p">=</span> <span class="n">refined</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">peak_power</span> <span class="p">=</span> <span class="n">refined_power</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl"><span class="n">initial_velocity_est</span> <span class="p">=</span> <span class="n">velocity_est</span> <span class="o">-</span> <span class="n">accel_est</span><span class="o">*</span><span class="n">t_center</span><span class="p">;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><ul>
+<li><code>params(u)</code> 把无量纲优化变量 <code>u</code> 映射到参数空间：$u=[1,1]$ 正好对应二维粗网格峰，<code>u-1</code> 以网格步长为单位偏移，并通过 <code>min</code>/<code>max</code> 限制在粗峰 $\pm 2$ 个网格步长范围内，同时不超出速度、加速度的原始搜索边界。</li>
+<li><code>match_power(x)</code> 直接在原始样本上按匹配功率公式计算任意连续候选 $(v,a)$ 的归一化功率；<code>fminsearch</code> 最小化其负值，得到连续细化结果。</li>
+<li>只有当细化后的功率严格大于网格峰值 <code>peak_power</code> 时才用细化结果替换网格估计，否则保留粗网格参数。</li>
+<li>最后脚本以中点速度减去 $a t_{\text{center}}$ 输出起始速度 <code>initial_velocity_est</code>，并打印中心速度、起始速度、加速度和归一化峰值匹配功率。若加速度估计达到 $\pm a_{\max}$，或速度估计达到搜索上下界，则发出 <code>Job4_estimateG2:PeakAtBoundary</code> 警告，提示检查搜索范围。</li>
+</ul>
+<p>脚本最后绘制两张诊断图：一张是第一阶段 CZT 频谱（横轴速度 $\lambda f/2$，纵轴相对峰值功率 dB）；另一张是第二阶段二维匹配功率图 <code>imagesc(velocity_grid, accel_grid, filter_power_db)</code>，使用 <code>turbo</code> 色图并将显示范围限制在 $[-30,0]$ dB，用白色叉号标出细化后的 $(v,a)$ 峰，同时用虚线标出第一阶段 CZT 估计的 <code>center_velocity</code>。</p>
+<h4 id="方法特点">方法特点
+</h4><p><code>Job4_estimateG2.m</code> 的处理思路可以概括为：</p>
+<ol>
+<li><strong>联合估计而非分段差分</strong>：直接以匀加速回波的线性调频相位为模型做匹配，不需要把整段信号切成多段再对段间速度拟合差分；</li>
+<li><strong>速度与加速度解耦计算</strong>：对每个加速度先补偿二次相位，再用一次 CZT 同时得到整个速度网格上的匹配功率，避免对 $(v,a)$ 二维逐点直接做相关；</li>
+<li><strong>由粗到精的搜索</strong>：FFT 粗峰 → CZT 细化中心速度并限定速度搜索范围 → 二维网格取峰 → <code>fminsearch</code> 在粗峰附近连续优化，并用匹配功率比较保证细化不降低峰值；</li>
+<li><strong>对称窗与中点时间变量</strong>：Hann 窗和以 <code>t_center</code> 为原点的 <code>tau</code> 让模型中的中点速度定义与观测区间对应，起始速度再由线性运动关系换算。</li>
+</ol>
+<p>以上描述的只是源码中的算法结构；由于仓库不包含 <code>freeFall.xls</code>，本文不给出该实验的估计值或精度结论。</p>
+<h2 id="job5高精度测距仿真对比">Job5：高精度测距仿真对比
+</h2><p>Job5 的四个脚本都在同一组三角波 FMCW 仿真参数下比较不同频率细化/测距方法。公共参数为：$f_m=200$ Hz、$B=200$ MHz、$f_s=250$ kHz、$c=3\times10^8$ m/s、<code>factor=100</code>、$R=15$ m、<code>init_phase</code> $=\pi/6$、<code>V_dc=2.5</code>、<code>A=1.0</code>、<code>total_time=1e-3</code> s。时间轴为 <code>t = 0 : 1/fs : total_time</code>（共 251 点），信号生成方式与 Job1 相同：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">m_t</span> <span class="p">=</span> <span class="p">@(</span><span class="n">t</span><span class="p">)</span> <span class="n">sawtooth</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="nb">pi</span> <span class="o">*</span> <span class="n">fm</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">tau</span> <span class="p">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">R</span> <span class="o">/</span> <span class="n">C</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">Freq_Tx</span> <span class="p">=</span> <span class="n">B</span> <span class="o">*</span> <span class="n">m_t</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">Freq_Rx</span> <span class="p">=</span> <span class="n">B</span> <span class="o">*</span> <span class="n">m_t</span><span class="p">(</span><span class="n">t</span> <span class="o">-</span> <span class="n">tau</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">Freq_beat</span> <span class="p">=</span> <span class="n">Freq_Tx</span> <span class="o">-</span> <span class="n">Freq_Rx</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">Phase_beat</span> <span class="p">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">pi</span> <span class="o">*</span> <span class="n">cumtrapz</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">Freq_beat</span><span class="p">)</span> <span class="o">+</span> <span class="n">init_phase</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">I</span> <span class="p">=</span> <span class="n">V_dc</span> <span class="o">+</span> <span class="n">A</span> <span class="o">*</span> <span class="nb">cos</span><span class="p">(</span><span class="n">Phase_beat</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">Q</span> <span class="p">=</span> <span class="n">V_dc</span> <span class="o">+</span> <span class="n">A</span> <span class="o">*</span> <span class="nb">sin</span><span class="p">(</span><span class="n">Phase_beat</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>四个脚本都把 I、Q 合成为复信号 <code>s = I + 1j*Q</code>，去掉均值后做 FFT，把零频及负频率一侧置零，只在正频率半区找前两个相邻谱峰，并检查两峰索引是否相邻（不相邻时发出警告）。按三角波测距公式</p>
+$$
+R=\frac{f\,C}{4Bf_m},
+$$<p>代入上述参数可得理论差拍频率 $f_b=4Bf_mR/C=8$ kHz；而 $N=251$ 时 FFT 栅格间隔 $\Delta f=f_s/N\approx 996$ Hz，因此四个方法都围绕 FFT 粗峰做更细的频率估计。</p>
+<h3 id="fftft-插值法">FFT+FT 插值法
+</h3><p><code>Job5_FFTFT.m</code> 先找到正频率侧最大峰 <code>first_peak</code> 和次大峰 <code>second_peak</code>（要求两峰相邻），然后在这两个相邻 FFT 频点之间插入 <code>factor-1</code> 个等间隔频点，即用 <code>linspace(first_peak, second_peak, factor+1)</code> 生成包含两端点在内的 <code>factor+1</code> 个候选频率。对每个候选频率直接按定义计算 DFT 值：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">interp_freqs</span> <span class="p">=</span> <span class="nb">linspace</span><span class="p">(</span><span class="n">first_peak</span><span class="p">,</span> <span class="n">second_peak</span><span class="p">,</span> <span class="nb">factor</span> <span class="o">+</span> <span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">interp_magnitudes</span> <span class="p">=</span> <span class="nb">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">factor</span> <span class="o">+</span> <span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">k</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="nb">length</span><span class="p">(</span><span class="n">interp_freqs</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">f</span> <span class="p">=</span> <span class="n">interp_freqs</span><span class="p">(</span><span class="n">k</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">exponent</span> <span class="p">=</span> <span class="o">-</span><span class="mi">1</span><span class="nb">j</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">pi</span> <span class="o">*</span> <span class="n">f</span> <span class="o">*</span> <span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">N</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">fs</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">dft_value</span> <span class="p">=</span> <span class="n">sum</span><span class="p">(</span><span class="n">s</span> <span class="o">.*</span> <span class="nb">exp</span><span class="p">(</span><span class="n">exponent</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="n">interp_magnitudes</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="p">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dft_value</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="o">~</span><span class="p">,</span> <span class="n">max_interp_idx</span><span class="p">]</span> <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="n">interp_magnitudes</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">estimated_freq</span> <span class="p">=</span> <span class="n">interp_freqs</span><span class="p">(</span><span class="n">max_interp_idx</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">estimated_R</span> <span class="p">=</span> <span class="p">(</span><span class="n">estimated_freq</span> <span class="o">*</span> <span class="n">C</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">B</span> <span class="o">*</span> <span class="n">fm</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>即通过单频点 DFT 幅值在相邻谱峰之间搜索更精确的峰值频率，再代入 $R=fC/(4Bf_m)$。脚本还会计算 <code>E = abs(estimated_R - R)</code> 并打印，以及绘制 FFT 频谱和插值后的局部频谱。</p>
+<h3 id="谱最大值估计法sme">谱最大值估计法（SME）
+</h3><p><code>Job5_SME.m</code> 把正频率侧的最大峰 <code>fa</code> 和次大峰 <code>fc</code> 作为两个相邻谱线的初始频率，用它们的频谱幅值比构造误差估计，并在循环中按固定阈值修正。单频点频谱幅值由函数 <code>calc_spectrum_val(s, f, fs)</code> 计算：</p>
+$$
+k(f)=\left|\sum_{n=0}^{N-1}s[n]e^{-j2\pi fn/f_s}\right|.
+$$<p>迭代部分为：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">ka</span> <span class="p">=</span> <span class="n">calc_spectrum_val</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">fa</span><span class="p">,</span> <span class="n">fs</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">kc</span> <span class="p">=</span> <span class="n">calc_spectrum_val</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">fs</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">inv_flag</span> <span class="p">=</span> <span class="nb">sign</span><span class="p">(</span><span class="n">fa</span> <span class="o">-</span> <span class="n">fc</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">dist_threshold</span> <span class="p">=</span> <span class="mf">5e-3</span><span class="p">;</span>                          <span class="c">% 距离误差阈值 5 mm</span>
+</span></span><span class="line"><span class="cl"><span class="n">e_threshold</span> <span class="p">=</span> <span class="p">(</span><span class="n">dist_threshold</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">B</span> <span class="o">*</span> <span class="n">fm</span><span class="p">)</span> <span class="o">/</span> <span class="n">C</span><span class="p">;</span> <span class="c">% 对应的频率误差阈值</span>
+</span></span><span class="line"><span class="cl"><span class="n">max_iter</span> <span class="p">=</span> <span class="mf">1e3</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">iter</span> <span class="p">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">while</span> <span class="n">true</span>
+</span></span><span class="line"><span class="cl">    <span class="n">iter</span> <span class="p">=</span> <span class="n">iter</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">iter</span> <span class="o">&gt;</span> <span class="n">max_iter</span>
+</span></span><span class="line"><span class="cl">        <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl">    <span class="n">K</span> <span class="p">=</span> <span class="p">(</span><span class="n">ka</span> <span class="o">-</span> <span class="n">kc</span><span class="p">)</span> <span class="o">/</span> <span class="n">ka</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">e</span> <span class="p">=</span> <span class="p">(</span><span class="n">K</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">fa</span> <span class="o">-</span> <span class="n">fc</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">K</span> <span class="o">-</span> <span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">e_threshold</span>
+</span></span><span class="line"><span class="cl">        <span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl">    <span class="n">e_fix</span> <span class="p">=</span> <span class="nb">sign</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">*</span> <span class="n">e_threshold</span> <span class="o">*</span> <span class="n">inv_flag</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">fa</span> <span class="p">=</span> <span class="n">fa</span> <span class="o">+</span> <span class="n">e_fix</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">fc</span> <span class="p">=</span> <span class="n">fc</span> <span class="o">+</span> <span class="n">e_fix</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">ka</span> <span class="p">=</span> <span class="n">calc_spectrum_val</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">fa</span><span class="p">,</span> <span class="n">fs</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">kc</span> <span class="p">=</span> <span class="n">calc_spectrum_val</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">fs</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl"><span class="n">freq_s</span> <span class="p">=</span> <span class="n">fa</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">R_refined</span> <span class="p">=</span> <span class="p">(</span><span class="n">freq_s</span> <span class="o">*</span> <span class="n">C</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">B</span> <span class="o">*</span> <span class="n">fm</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">fprintf</span><span class="p">(</span><span class="s">&#39;谱最大值估计法最终距离: %.4f m\n&#39;</span><span class="p">,</span> <span class="n">R_refined</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>其中 <code>dist_threshold = 5e-3</code> m 通过距离公式换算为频率误差阈值 <code>e_threshold</code>，每次迭代按 <code>sign(e)*e_threshold*inv_flag</code> 同时移动 <code>fa</code> 和 <code>fc</code>，直到误差估计 <code>e</code> 小于阈值或达到最大迭代次数 <code>1e3</code>。代码中的 <code>K</code> 是两谱线幅值构造的中间比值，并非调频斜率。最终用修正后的 <code>fa</code> 按 $R=fC/(4Bf_m)$ 计算距离，并打印迭代次数和 <code>abs(R_refined - R)</code>；同时绘制最终频率附近 $\pm 500$ Hz 的频谱曲线。</p>
+<h3 id="chirp-z-变换法">Chirp-Z 变换法
+</h3><p><code>Job5_chirpZ.m</code> 先在原 FFT 中找到最大峰频率 <code>freq_s</code>，按 $T=1/f_m$、$R=fCT/(4B)$ 得到初估距离；随后设置 $M=4\cdot\text{factor}=400$，在 <code>freq_s</code> 两侧各取 $f_s/(2\cdot\text{factor})$ 的范围，用 CZT 在局部频段上取 $M$ 点细化：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">M</span> <span class="p">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="nb">factor</span><span class="p">;</span>                       <span class="c">% 400</span>
+</span></span><span class="line"><span class="cl"><span class="n">f1</span> <span class="p">=</span> <span class="n">freq_s</span> <span class="o">-</span> <span class="n">fs</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="nb">factor</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">f2</span> <span class="p">=</span> <span class="n">freq_s</span> <span class="o">+</span> <span class="n">fs</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="nb">factor</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">W</span> <span class="p">=</span> <span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="p">(</span><span class="n">f2</span> <span class="o">-</span> <span class="n">f1</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">fs</span><span class="o">*</span><span class="n">M</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">A</span> <span class="p">=</span> <span class="nb">exp</span><span class="p">(</span><span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="n">f1</span><span class="o">/</span><span class="n">fs</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">S_cz</span> <span class="p">=</span> <span class="n">czt</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">A</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">freq_cz</span> <span class="p">=</span> <span class="n">f1</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">M</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">f2</span> <span class="o">-</span> <span class="n">f1</span><span class="p">)</span><span class="o">/</span><span class="n">M</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="o">~</span><span class="p">,</span> <span class="n">max_s_idx</span><span class="p">]</span> <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">S_cz</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">freq_s</span> <span class="p">=</span> <span class="n">freq_cz</span><span class="p">(</span><span class="n">max_s_idx</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">R_refined</span> <span class="p">=</span> <span class="p">(</span><span class="n">C</span> <span class="o">*</span> <span class="n">freq_s</span> <span class="o">*</span> <span class="n">T</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">B</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这里 $f_2-f_1=f_s/\text{factor}=2.5$ kHz，频段内取 $M=400$ 点，对应频率步进 $(f_2-f_1)/M=6.25$ Hz。脚本分别打印初估距离 <code>R_est</code>、Chirp-Z 细化距离 <code>R_refined</code> 和误差 <code>abs(R_refined-R)</code>，并绘制 FFT 频谱与 CZT 局部频谱。</p>
+<h3 id="zoom-fft-法">Zoom FFT 法
+</h3><p><code>Job5_zoomFFT.m</code> 同样先由 FFT 最大峰得到 <code>freq_s</code> 和初估距离，然后用“频移—低通—下采样—FFT”的方式对峰值附近频段做 Zoom FFT：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span><span class="lnt">9
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">f_lowpass</span> <span class="p">=</span> <span class="n">fs</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="nb">factor</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">s_shift</span> <span class="p">=</span> <span class="n">s</span> <span class="o">.*</span> <span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="nb">j</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">pi</span> <span class="o">*</span> <span class="n">freq_s</span> <span class="o">/</span> <span class="n">fs</span> <span class="o">*</span> <span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">N</span><span class="o">-</span><span class="mi">1</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">s_filtered</span> <span class="p">=</span> <span class="n">lowpass</span><span class="p">(</span><span class="n">s_shift</span><span class="p">,</span> <span class="n">f_lowpass</span><span class="p">,</span> <span class="n">fs</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">s_downsampled</span> <span class="p">=</span> <span class="n">downsample</span><span class="p">(</span><span class="n">s_filtered</span><span class="p">,</span> <span class="nb">factor</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">S_zoom</span> <span class="p">=</span> <span class="n">fftshift</span><span class="p">(</span><span class="n">fft</span><span class="p">(</span><span class="n">s_downsampled</span><span class="p">,</span> <span class="n">N</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">freq_zoom</span> <span class="p">=</span> <span class="p">(</span><span class="o">-</span><span class="n">N</span><span class="o">/</span><span class="mi">2</span><span class="p">:</span><span class="n">N</span><span class="o">/</span><span class="mi">2</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">fs</span><span class="o">/</span><span class="nb">factor</span><span class="o">/</span><span class="n">N</span><span class="p">)</span> <span class="o">+</span> <span class="n">freq_s</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="o">~</span><span class="p">,</span> <span class="n">max_s_idx</span><span class="p">]</span> <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">S_zoom</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">freq_s</span> <span class="p">=</span> <span class="n">freq_zoom</span><span class="p">(</span><span class="n">max_s_idx</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">R_refined</span> <span class="p">=</span> <span class="p">(</span><span class="n">C</span> <span class="o">*</span> <span class="n">freq_s</span> <span class="o">*</span> <span class="n">T</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">B</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>具体步骤为：</p>
+<ol>
+<li>用 $\exp(-j2\pi f_s t_n)$ 把粗峰 <code>freq_s</code> 混频搬移到零频附近（<code>s_shift</code>）；</li>
+<li>以截止频率 $f_{\text{lowpass}}=f_s/(2\cdot\text{factor})=1.25$ kHz 做低通滤波，保留搬移后的峰值附近分量；</li>
+<li>以因子 <code>factor=100</code> 做 <code>downsample</code> 下采样；</li>
+<li>对下采样序列调用 <code>fft(s_downsampled, N)</code>（以 $N$ 点做 FFT），并用 <code>freq_zoom = (-N/2:N/2-1)*(fs/factor/N) + freq_s</code> 把频率轴映射回原频段；频率轴的名义间隔为 $f_s/(\text{factor}\cdot N)\approx 9.96$ Hz，是原 FFT 栅格间隔的 $1/\text{factor}$。这里按源码记录实现：<code>downsample(s_filtered, factor)</code> 之后的序列长度约为 $\lceil N/\text{factor}\rceil$，脚本仍以 $N$ 点调用 <code>fft</code>。</li>
+</ol>
+<p>最后脚本按 $R=f_sCT/(4B)$ 计算细化距离，打印初估距离、Zoom FFT 距离和误差，并绘制原 FFT 频谱与 Zoom FFT 局部频谱。</p>
+<h3 id="四种方法对照">四种方法对照
+</h3><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>脚本</th>
+          <th>核心思想</th>
+          <th>频率细化方式</th>
+          <th>最终距离公式</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>Job5_FFTFT.m</code></td>
+          <td>相邻双峰间直接 DFT 插值</td>
+          <td>在双峰间插入 <code>factor-1</code> 个频点，逐点求 DFT 幅值取最大</td>
+          <td>$R=fC/(4Bf_m)$</td>
+      </tr>
+      <tr>
+          <td><code>Job5_SME.m</code></td>
+          <td>谱最大值估计与迭代修正</td>
+          <td>用双谱线幅值构造误差，按对应 5 mm 的频率阈值迭代移动两频率</td>
+          <td>$R=fC/(4Bf_m)$</td>
+      </tr>
+      <tr>
+          <td><code>Job5_chirpZ.m</code></td>
+          <td>CZT 局部频段细化</td>
+          <td>在粗峰 $\pm f_s/(2\text{factor})$ 内做 $M=4\cdot\text{factor}$ 点 CZT</td>
+          <td>$R=CfT/(4B)$，$T=1/f_m$</td>
+      </tr>
+      <tr>
+          <td><code>Job5_zoomFFT.m</code></td>
+          <td>混频、低通、下采样后 FFT</td>
+          <td>移频到零频，低通后 100 倍下采样，再以 $N$ 点 FFT 并映射频轴</td>
+          <td>$R=CfT/(4B)$，$T=1/f_m$</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>四个脚本都会打印“估计距离误差 <code>E = abs(R_est - R)</code>”，但本仓库没有运行输出或数据日志，因此本文不记录任何误差数值。</p>
+<h2 id="job6正弦波调制下的测距与测速">Job6：正弦波调制下的测距与测速
+</h2><p><code>Job6_drawDist.m</code> 对 <code>Data/5mSineWave.xls</code>、<code>10mSineWave.xls</code>、<code>15mSineWave.xls</code> 三组正弦波调制回波调用 <code>calcVel</code>，主程序把 <code>signal1</code>、<code>signal2</code> 合成为复信号并去直流绘制频谱，同时打印每组信号的平均距离和平均速度。<code>calcVel</code> 的流程与 Job3 的 <code>calcVel</code> 类似，但使用 <code>K = 83.1203e6</code>（源码中 <code>87.0935e6</code> 已被注释掉），并增加用 <code>M = 1024</code> 点 CZT 对上下沿差拍频率进行细化。</p>
+<h3 id="预处理与边沿分割">预处理与边沿分割
+</h3><p><code>calcVel</code> 读取 <code>signal1</code>、<code>signal2</code> 构造复信号 <code>out = out_i + 1j*out_q</code>，以 <code>signal3</code> 作为调制信号 <code>in</code>，分别减去各自均值。对 <code>in</code> 做 FFT 并取最大峰频率绝对值得 <code>freq_in</code>；由 <code>getUpDown(in)</code> 按 FFT 主峰位置和相位寻找每个周期的上升沿与下降沿，函数内部逻辑与 Job3 的 <code>getTriangleEdges</code> 相同。扫频带宽按 $B=K(\max(\text{in})-\min(\text{in}))$ 计算，其中 $K=83.1203\times10^6$ Hz/V。</p>
+<p>对第 $p$ 个周期，分别取出上升段 <code>out_raise</code> 和下降段 <code>out_fall</code> 并去均值，按各自段长 $N_r$、$N_f$ 做 FFT 与 <code>fftshift</code>，频率轴分别为 <code>(-N_r/2:N_r/2-1)*(FS/N_r)</code> 和 <code>(-N_f/2:N_f/2-1)*(FS/N_f)</code>；随后在 <code>freq_in</code> 附近 $\pm 100$ Hz 的范围置零，抑制与调制信号同频的分量，取最大峰对应的绝对频率 <code>freq_out_r</code> 和 <code>freq_out_f</code>。</p>
+<h3 id="czt-细化与距离速度公式">CZT 细化与距离、速度公式
+</h3><p>接着用 1024 点 CZT 在粗峰附近细化上下沿频率。按源码字面，上升沿分支以 <code>freq_out_r</code> 为中心构造频段 <code>f1_r</code>、<code>f2_r</code>，并把 <code>out_fall</code> 传入 <code>czt</code>；下降沿分支以 <code>freq_out_f</code> 为中心构造频段 <code>f1_f</code>、<code>f2_f</code>，并把 <code>out_raise</code> 传入 <code>czt</code>：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">M</span> <span class="p">=</span> <span class="mi">1024</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="c">% 上升沿分支（源码此处传入 out_fall）</span>
+</span></span><span class="line"><span class="cl"><span class="n">f1_r</span> <span class="p">=</span> <span class="n">freq_out_r</span> <span class="o">-</span> <span class="n">FS</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">M</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">f2_r</span> <span class="p">=</span> <span class="n">freq_out_r</span> <span class="o">+</span> <span class="n">FS</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">M</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">W_r</span> <span class="p">=</span> <span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="p">(</span><span class="n">f2_r</span> <span class="o">-</span> <span class="n">f1_r</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">FS</span><span class="o">*</span><span class="n">M</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">A_r</span> <span class="p">=</span> <span class="nb">exp</span><span class="p">(</span><span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="n">f1_r</span><span class="o">/</span><span class="n">FS</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">S_cz_r</span> <span class="p">=</span> <span class="n">czt</span><span class="p">(</span><span class="n">out_fall</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">W_r</span><span class="p">,</span> <span class="n">A_r</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">freq_cz_r</span> <span class="p">=</span> <span class="n">f1_r</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">M</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">f2_r</span> <span class="o">-</span> <span class="n">f1_r</span><span class="p">)</span><span class="o">/</span><span class="n">M</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="o">~</span><span class="p">,</span> <span class="n">max_s_r_idx</span><span class="p">]</span> <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">S_cz_r</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">freq_out_r</span> <span class="p">=</span> <span class="n">freq_cz_r</span><span class="p">(</span><span class="n">max_s_r_idx</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c">% 下降沿分支（源码此处传入 out_raise）</span>
+</span></span><span class="line"><span class="cl"><span class="n">f1_f</span> <span class="p">=</span> <span class="n">freq_out_f</span> <span class="o">-</span> <span class="n">FS</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">M</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">f2_f</span> <span class="p">=</span> <span class="n">freq_out_f</span> <span class="o">+</span> <span class="n">FS</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">M</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">W_f</span> <span class="p">=</span> <span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="p">(</span><span class="n">f2_f</span> <span class="o">-</span> <span class="n">f1_f</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">FS</span><span class="o">*</span><span class="n">M</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">A_f</span> <span class="p">=</span> <span class="nb">exp</span><span class="p">(</span><span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="n">f1_f</span><span class="o">/</span><span class="n">FS</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">S_cz_f</span> <span class="p">=</span> <span class="n">czt</span><span class="p">(</span><span class="n">out_raise</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">W_f</span><span class="p">,</span> <span class="n">A_f</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">freq_cz_f</span> <span class="p">=</span> <span class="n">f1_f</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">M</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">f2_f</span> <span class="o">-</span> <span class="n">f1_f</span><span class="p">)</span><span class="o">/</span><span class="n">M</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="o">~</span><span class="p">,</span> <span class="n">max_s_f_idx</span><span class="p">]</span> <span class="p">=</span> <span class="n">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">S_cz_f</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="n">freq_out_f</span> <span class="p">=</span> <span class="n">freq_cz_f</span><span class="p">(</span><span class="n">max_s_f_idx</span><span class="p">);</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>每个分支的搜索频段宽度为 $F_s/M\approx 244.1$ Hz，$M$ 点 CZT 的频率步进为 $F_s/M^2\approx 0.238$ Hz。上面代码中 <code>czt</code> 的输入变量名（<code>r</code> 分支用 <code>out_fall</code>、<code>f</code> 分支用 <code>out_raise</code>）与分支命名在字面上交叉；本文只按源码原样记录，不对其影响下结论。</p>
+<p>完成 CZT 细化后，代码计算上下沿平均频率和频率差：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">avg_freq_out</span> <span class="p">=</span> <span class="p">(</span><span class="n">freq_out_f</span> <span class="o">+</span> <span class="n">freq_out_r</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">diff_freq_out</span> <span class="p">=</span> <span class="n">freq_out_f</span> <span class="o">-</span> <span class="n">freq_out_r</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">dist</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="p">=</span> <span class="p">(</span><span class="n">C</span> <span class="o">*</span> <span class="n">avg_freq_out</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">B</span><span class="o">/</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="nb">pi</span> <span class="o">*</span> <span class="n">freq_in</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">vel</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>  <span class="p">=</span> <span class="p">(</span><span class="n">C</span> <span class="o">*</span> <span class="n">diff_freq_out</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">FC</span><span class="p">);</span>   <span class="c">% FC = 24e9</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>即代码中的距离表达式为</p>
+$$
+R=\frac{c\,\bar f_{\text{out}}}{2\cdot\frac{B}{2}\cdot 2\pi f_{\text{in}}}
+=\frac{c\,\bar f_{\text{out}}}{2\pi B f_{\text{in}}},
+\qquad
+\bar f_{\text{out}}=\frac{f_{\text{out,f}}+f_{\text{out,r}}}{2},
+$$<p>速度仍为</p>
+$$
+v=\frac{c\,(f_{\text{out,f}}-f_{\text{out,r}})}{4F_c},
+\qquad F_c=24\,\text{GHz}.
+$$<p>与 Job3 的三角波距离公式 $R=c f T/(4B)$（$T=1/f_{\text{in}}$）相比，Job6 的分母写为 $2\pi B f_{\text{in}}$，形式不同；这里按源码如实记录，不假定其推导或数值效果。主脚本最终打印 5 m、10 m、15 m 正弦波数据的平均距离和平均速度，并绘制去直流后的复回波频谱（横轴范围为 $\pm 5\times10^4$ Hz）。</p>
+<h2 id="小结与复现说明">小结与复现说明
+</h2><p>本仓库的六个 Job 从不同侧面覆盖了 24GHz 三角波 FMCW 雷达信号处理：</p>
+<ul>
+<li><strong>Job1</strong>：用三角波调制规律解析生成差拍信号，验证 $|f_b|=4Bf_mR/c$ 与 $R=cf_b/(4Bf_m)$ 的关系；</li>
+<li><strong>Job2</strong>：用 <code>dataloader</code> 统一读取采样频率和四列数据，按时间裁剪并观察不同距离、两目标和运动目标的 I/Q 与调制波形；</li>
+<li><strong>Job3</strong>：在复信号频谱上去直流并抑制调制频率分量，用 FFT 峰值测距；把三角波上升/下降沿分开求差拍频率，由平均频率测距、由频率差测速；</li>
+<li><strong>Job4</strong>：<code>Job4_estimateG2.m</code> 采用 CZT 中心速度估计加二维速度-加速度匹配滤波器组，并用 <code>fminsearch</code> 连续细化；相比只做单一频率估计或分段处理，匹配模板直接包含加速度引起的二次相位；</li>
+<li><strong>Job5</strong>：在 15 m 距离仿真上对比 FFT+FT 插值、SME 迭代修正、Chirp-Z 和 Zoom FFT 四种频率细化方法；</li>
+<li><strong>Job6</strong>：对正弦波调制回波重复边沿分割、FFT 粗估和 1024 点 CZT 细化，并按源码公式输出距离与速度。</li>
+</ul>
+<p>复现时需要注意：</p>
+<ol>
+<li>仓库的 <code>Data/.gitignore</code> 忽略了 <code>*.xls</code>、<code>*.xlsx</code> 等数据文件，因此 <code>Data/</code> 中只有 <code>.gitignore</code>，没有实验数据。要运行 Job2、Job3、Job4、Job6，需要按脚本中的文件名（如 <code>Data/5mTriangleWave.xls</code>、<code>Data/0.3mdist.xls</code>、<code>Data/lowSpeed.xls</code>、<code>Data/freeFall.xls</code>、<code>Data/5mSineWave.xls</code> 等）准备相应的四列 Excel 数据并放入 <code>Data/</code> 目录；脚本要求第 2 行第 4 列能解析出带 Hz/kHz/MHz 单位的采样频率字符串，第 1–4 列分别对应 <code>signal1</code>–<code>signal4</code>。</li>
+<li>Job1、Job3 的 FFT 对比脚本、Job5 为纯仿真脚本，不依赖 <code>Data/</code> 下的实测文件。</li>
+<li>代码使用 <code>readcell</code>、<code>readtable</code>、<code>czt</code>、<code>resample</code>、<code>downsample</code>、<code>lowpass</code>、<code>sawtooth</code>、<code>fminsearch</code>、<code>cumtrapz</code> 等 MATLAB 函数，其中 <code>czt</code>、<code>resample</code>、<code>downsample</code>、<code>lowpass</code>、<code>sawtooth</code> 等通常需要 MATLAB Signal Processing Toolbox；不同 MATLAB 版本对 <code>readcell</code>、<code>fftshift</code> 等函数和绘图语法的支持也需按本机环境确认。</li>
+<li>由于缺少数据文件和运行输出，本文只记录代码中的方法、公式与参数设置，不报告任何实测或仿真距离、速度、加速度结果及误差数值。</li>
+</ol>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/matlab/">MATLAB</a>
+        
+            <a href="/tags/fmcw%E9%9B%B7%E8%BE%BE/">FMCW雷达</a>
+        
+            <a href="/tags/%E4%BF%A1%E5%8F%B7%E5%A4%84%E7%90%86/">信号处理</a>
+        
+            <a href="/tags/%E6%B5%8B%E8%B7%9D/">测距</a>
+        
+            <a href="/tags/%E6%B5%8B%E9%80%9F/">测速</a>
+        
+            <a href="/tags/%E5%8A%A0%E9%80%9F%E5%BA%A6%E4%BC%B0%E8%AE%A1/">加速度估计</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="has-image">
+    <a href="/p/6713df/">
+        
+        
+            <div class="article-image">
+                <img src="/p/6713df/cover.34d9ffa2d86827456829e97907c95f24_hu_392430d42bb27d74.png" 
+                        width="250" 
+                        height="150" 
+                        loading="lazy"
+                        alt="Featured image of post Buck电路"
+                        data-key="6713df" 
+                        data-hash="md5-NNn/othoJ0VoKel5B8lfJA==">
+                
+            </div>
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Buck电路</h2>
+        </div>
+    </a>
+</article>
+
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2024 - 
+        
+        2026 Detail
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.34.2">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+    
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.c922af694cc257bf1ecc41c0dd7b0430f9114ec280ccf67cd2c6ad55f5316c4e.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

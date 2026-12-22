@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-cn" dir="ltr">
     <head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="南航联通校园网自动登陆">
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="使用 NUAACUAuth 的 autoAuth 命令自动登录南航联通校园网，包括安装、凭据保存、持续监测、登录自启动、日志与退出码说明。">
 <title>联通校园网自动登陆</title>
 
 <link rel='canonical' href='https://blog.detail.eu.org/p/1a104a/'>
 
 <link rel="stylesheet" href="/scss/style.min.86591c898bd806857815fbb8c47e8d3fed97c133b78e83d9bfc27b164dd0aa2b.css"><meta property='og:title' content="联通校园网自动登陆">
-<meta property='og:description' content="南航联通校园网自动登陆">
+<meta property='og:description' content="使用 NUAACUAuth 的 autoAuth 命令自动登录南航联通校园网，包括安装、凭据保存、持续监测、登录自启动、日志与退出码说明。">
 <meta property='og:url' content='https://blog.detail.eu.org/p/1a104a/'>
 <meta property='og:site_name' content='Detail&#39;s Blog'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2025-08-31T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-11-14T18:23:29&#43;08:00'/><meta property='og:image' content='https://blog.detail.eu.org/p/1a104a/cover.png' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='Windows' /><meta property='article:tag' content='Python' /><meta property='article:published_time' content='2025-08-31T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2026-12-22T21:58:28&#43;08:00'/><meta property='og:image' content='https://blog.detail.eu.org/p/1a104a/cover.png' />
 <meta name="twitter:title" content="联通校园网自动登陆">
-<meta name="twitter:description" content="南航联通校园网自动登陆"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="使用 NUAACUAuth 的 autoAuth 命令自动登录南航联通校园网，包括安装、凭据保存、持续监测、登录自启动、日志与退出码说明。"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://blog.detail.eu.org/p/1a104a/cover.png' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
@@ -252,29 +252,25 @@
         <div class="widget--toc">
             <nav id="TableOfContents">
   <ol>
-    <li><a href="#获取自动登陆脚本">获取自动登陆脚本</a></li>
-    <li><a href="#安装python及环境配置">安装python及环境配置</a></li>
-    <li><a href="#配置windows任务计划">配置Windows任务计划</a>
+    <li><a href="#项目简介">项目简介</a></li>
+    <li><a href="#环境要求">环境要求</a></li>
+    <li><a href="#安装-autoauth">安装 autoAuth</a></li>
+    <li><a href="#一键配置">一键配置</a>
       <ol>
-        <li><a href="#打开计算机管理并创建任务计划">打开计算机管理并创建任务计划</a></li>
+        <li><a href="#凭据配置">凭据配置</a></li>
+        <li><a href="#登录自启动与事件触发任务">登录自启动与事件触发任务</a></li>
       </ol>
     </li>
+    <li><a href="#持续监测模式--watch">持续监测模式（<code>--watch</code>）</a></li>
+    <li><a href="#常用命令">常用命令</a></li>
+    <li><a href="#日志">日志</a></li>
     <li><a href="#故障排查">故障排查</a>
       <ol>
-        <li><a href="#错误代码任务计划管理器的上次运行结果">错误代码（任务计划管理器的上次运行结果）</a></li>
+        <li><a href="#退出码">退出码</a></li>
+        <li><a href="#常见问题">常见问题</a></li>
       </ol>
     </li>
-    <li><a href="#附录">附录</a>
-      <ol>
-        <li><a href="#代码1">代码1</a></li>
-        <li><a href="#代码2">代码2</a>
-          <ol>
-            <li><a href="#连接wifichinaunicom时触发不推荐">连接WIFI(ChinaUnicom)时触发（不推荐）</a></li>
-            <li><a href="#检测到需要网页认证的热点activehttpprobefailedhotspotdetected时触发推荐">检测到需要网页认证的热点(ActiveHttpProbeFailedHotspotDetected)时触发（推荐）</a></li>
-          </ol>
-        </li>
-      </ol>
-    </li>
+    <li><a href="#卸载">卸载</a></li>
   </ol>
 </nav>
         </div>
@@ -322,7 +318,7 @@
     
         
         <h3 class="article-subtitle">
-            南航联通校园网自动登陆
+            使用 NUAACUAuth 的 autoAuth 命令自动登录南航联通校园网，包括安装、凭据保存、持续监测、登录自启动、日志与退出码说明。
         </h3>
         
     </div>
@@ -359,44 +355,408 @@
     <section class="article-content">
     
     
-    <h1 id="联通校园网自动登陆的方法">联通校园网自动登陆的方法
-</h1><h2 id="获取自动登陆脚本">获取自动登陆脚本
-</h2><ol>
-<li>新建一个文件夹用于存放脚本<em>C:/AutoJobs</em></li>
-<li>新建一个文件，并命名为<em>autoAuth.pyw</em></li>
-<li>将附录<strong>代码1</strong>（完成自动登陆的python代码）复制到文件</li>
-<li>如果你未修改过密码可以不执行后两步操作（即账号为02505+密码，在下面的配置任务计划时需要额外操作）</li>
-<li>将代码DEF_UserName设置为你的账号（字符串类型，如*&ldquo;02505123456&rdquo;*）</li>
-<li>将代码DEF_PassWord设置为你的密码（字符串类型，如*&ldquo;123456&rdquo;*）</li>
+    <blockquote>
+<p>旧版文章中的手动保存 <code>autoAuth.pyw</code>、安装 Python 与 bs4、手动配置任务计划程序等步骤已过时，当前项目已改为通过 <code>uv</code> 安装 <code>autoAuth</code> 命令并提供一键配置，下面按当前版本整理。</p>
+</blockquote>
+<h2 id="项目简介">项目简介
+</h2><p><a class="link" href="https://github.com/detail47/NUAACUAuth"  target="_blank" rel="noopener"
+    >NUAACUAuth</a> 是南京航空航天大学联通校园网 WIFI 自动登录工具，安装后提供 <code>autoAuth</code> 命令。主要功能：</p>
+<ul>
+<li>自动检查外网连通性，已联网时直接退出；</li>
+<li>等待连接校园网 WIFI（<code>ChinaUnicom</code>），获取 WLAN 的 IPv4 地址；</li>
+<li>从认证门户抓取 <code>paramStr</code> 并提交账号密码完成认证；</li>
+<li>支持 <code>--watch</code> 常驻监测，断网或 IPv4 变化后自动重新认证；</li>
+<li>支持 Windows 登录自启动任务和 WLAN/NCSI 事件触发任务；</li>
+<li>支持认证失败时发送 Windows 通知（<code>--notify</code>）；</li>
+<li>控制台与日志文件同时输出，日志自动裁剪。</li>
+</ul>
+<h2 id="环境要求">环境要求
+</h2><ul>
+<li>Windows（网络探测依赖 <code>netsh</code> / <code>ipconfig</code>）</li>
+<li>Python 3.14 及以上</li>
+<li>推荐使用 <a class="link" href="https://docs.astral.sh/uv/"  target="_blank" rel="noopener"
+    >uv</a></li>
+</ul>
+<h2 id="安装-autoauth">安装 autoAuth
+</h2><p>先安装 uv（已安装可跳过，安装后重新打开终端）：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">powershell</span> <span class="n">-ExecutionPolicy</span> <span class="n">ByPass</span> <span class="n">-c</span> <span class="s2">&#34;irm https://astral.sh/uv/install.ps1 | iex&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>默认推荐直接从 GitHub 安装，无需克隆仓库：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">uv</span> <span class="n">tool</span> <span class="n">install</span> <span class="s2">&#34;git+https://github.com/detail47/NUAACUAuth.git&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-version</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>升级到仓库最新代码：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">uv</span> <span class="n">tool</span> <span class="n">upgrade</span> <span class="nb">nuaa-cu</span><span class="n">-auth</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>也可以指定分支、tag 或 commit，或从源码安装：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="c"># 指定分支、tag 或 commit</span>
+</span></span><span class="line"><span class="cl"><span class="n">uv</span> <span class="n">tool</span> <span class="n">install</span> <span class="s2">&#34;git+https://github.com/detail47/NUAACUAuth.git@main&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">uv</span> <span class="n">tool</span> <span class="n">install</span> <span class="s2">&#34;git+https://github.com/detail47/NUAACUAuth.git@v0.2.0&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 从源码安装</span>
+</span></span><span class="line"><span class="cl"><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="err">:</span><span class="p">//</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">detail47</span><span class="p">/</span><span class="n">NUAACUAuth</span><span class="p">.</span><span class="py">git</span>
+</span></span><span class="line"><span class="cl"><span class="nb">cd </span><span class="n">NUAACUAuth</span>
+</span></span><span class="line"><span class="cl"><span class="n">uv</span> <span class="n">tool</span> <span class="n">install</span> <span class="p">.</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 不安装为全局命令，临时运行一次</span>
+</span></span><span class="line"><span class="cl"><span class="n">uvx</span> <span class="p">-</span><span class="n">-from</span> <span class="s2">&#34;git+https://github.com/detail47/NUAACUAuth.git&#34;</span> <span class="n">autoAuth</span> <span class="p">-</span><span class="n">-help</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="一键配置">一键配置
+</h2><p>推荐使用一键配置命令，交互保存凭据到 Windows 凭据管理器，并注册、立即启动登录自启动任务：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="c"># --notify 表示认证失败时发送 Windows 通知</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-setup</span> <span class="p">-</span><span class="n">-notify</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>配置完成后会发送首条 Windows 通知确认结果。任务本身只运行 <code>autoAuth --watch</code>（带 <code>--notify</code> 时附带失败通知），不包含密码参数。</p>
+<p>也可以分步配置：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="c"># 仅保存凭据（密码输入时不回显）</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-save-credentials</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 仅注册并立即启动自启动任务</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-install-task</span> <span class="p">-</span><span class="n">-start-now</span> <span class="p">-</span><span class="n">-notify</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="凭据配置">凭据配置
+</h3><p>凭据按以下优先级解析（字段级回退，只补全缺失字段）：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>优先级</th>
+          <th>来源</th>
+          <th>用户名</th>
+          <th>密码</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>环境变量</td>
+          <td><code>ChinaUnicom_WIFI_USERNAME</code></td>
+          <td><code>ChinaUnicom_WIFI_PASSWORD</code></td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>Windows 凭据管理器</td>
+          <td><code>autoAuth --save-credentials</code> 保存</td>
+          <td><code>autoAuth --save-credentials</code> 保存</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>内置默认值</td>
+          <td><code>DEFAULT_USERNAME</code>（当前为空）</td>
+          <td><code>DEFAULT_PASSWORD</code>（当前为空）</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>默认密码参数</td>
+          <td><code>02505</code> + 默认密码</td>
+          <td>默认密码</td>
+      </tr>
+  </tbody>
+</table></div>
+<ul>
+<li>使用 <code>--save-credentials</code> 保存的凭据以当前 Windows 用户身份加密保存在凭据管理器，目标名称为 <code>nuaa-cu-auth</code>；之后 <code>autoAuth</code>、<code>autoAuth --watch</code> 和计划任务都会自动读取。</li>
+<li>也可以用环境变量，例如：</li>
+</ul>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">setx</span> <span class="n">ChinaUnicom_WIFI_USERNAME</span> <span class="s2">&#34;your-account&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">setx</span> <span class="n">ChinaUnicom_WIFI_PASSWORD</span> <span class="s2">&#34;your-password&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><ul>
+<li>未配置环境变量和已保存凭据时，可以用位置参数传入默认密码，由程序派生账号：</li>
+</ul>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="nb">your-password</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>此时用户名按 <code>02505</code> + 默认密码派生，密码为传入的默认密码。用户名或密码仍缺失时，程序以退出码 <code>0x01</code> 退出。</p>
+<blockquote>
+<p>安全提示：Windows 凭据管理器中的条目仅当前 Windows 用户可读取，建议优先使用 <code>--save-credentials</code>；环境变量对当前用户可见，命令行密码也可能被进程列表或任务计划程序参数记录。设备与他人共用时，不要把密码写入脚本或任务参数。删除已保存凭据可执行 <code>autoAuth --delete-credentials</code>。</p>
+</blockquote>
+<h3 id="登录自启动与事件触发任务">登录自启动与事件触发任务
+</h3><p><code>--install-task</code>（以及 <code>--setup</code>）会在任务计划程序的 <code>\AutoJobs\</code> 文件夹注册两个任务：</p>
+<ul>
+<li><code>NUAA-CU-Auth-Watch</code>：当前用户登录时启动，隐藏窗口常驻运行 <code>autoAuth --watch</code>，负责持续监测和兜底重试。任务不限制执行时长，异常退出后默认每 1 分钟自动重启（<code>--restart-minutes</code> 可调），电池供电时仍保持运行，同一时间只允许一个实例。</li>
+<li><code>NUAA-CU-Auth-Event</code>：由 WLAN 连接 <code>ChinaUnicom</code>（事件 ID <code>11005</code>）或 NCSI 连通性变化（事件 ID <code>4042</code>，<code>CapabilityChangeReason=7</code>）触发，立即执行一次认证后退出。触发时仍会先检查外网连通性，网络正常时直接退出，不会提交登录请求。事件任务与 <code>--watch</code> 通过认证互斥锁避免并发提交登录请求。</li>
+</ul>
+<p>相关参数：</p>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>参数</th>
+          <th>默认值</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>--install-task</code></td>
+          <td>-</td>
+          <td>注册登录自启动和事件触发计划任务</td>
+      </tr>
+      <tr>
+          <td><code>--uninstall-task</code></td>
+          <td>-</td>
+          <td>卸载由 <code>--install-task</code> 注册的计划任务</td>
+      </tr>
+      <tr>
+          <td><code>--task-name NAME</code></td>
+          <td><code>NUAA-CU-Auth-Watch</code></td>
+          <td>计划任务名称（事件任务名为 <code>&lt;任务名&gt;-Event</code>）</td>
+      </tr>
+      <tr>
+          <td><code>--task-path PATH</code></td>
+          <td><code>\AutoJobs\</code></td>
+          <td>计划任务所在文件夹</td>
+      </tr>
+      <tr>
+          <td><code>--exe-path PATH</code></td>
+          <td>PATH 中的 <code>autoAuth</code></td>
+          <td>注册到任务中的可执行文件路径</td>
+      </tr>
+      <tr>
+          <td><code>--restart-minutes N</code></td>
+          <td><code>1</code></td>
+          <td>异常退出后自动重启间隔（分钟）</td>
+      </tr>
+      <tr>
+          <td><code>--start-now</code></td>
+          <td>关闭</td>
+          <td>注册完成后立即启动任务</td>
+      </tr>
+      <tr>
+          <td><code>--notify</code></td>
+          <td>关闭</td>
+          <td>认证失败时发送 Windows 通知，会写入任务运行参数</td>
+      </tr>
+      <tr>
+          <td><code>--log-file PATH</code></td>
+          <td>空</td>
+          <td>传给任务的 <code>--log-file</code>，默认使用程序默认日志路径</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>常用管理命令：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="c"># 注册并立即启动</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-install-task</span> <span class="p">-</span><span class="n">-start-now</span> <span class="p">-</span><span class="n">-notify</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 查看运行状态与上次退出码</span>
+</span></span><span class="line"><span class="cl"><span class="nb">Get-ScheduledTask</span> <span class="n">-TaskName</span> <span class="s2">&#34;NUAA-CU-Auth-Watch&#34;</span> <span class="n">-TaskPath</span> <span class="s2">&#34;\AutoJobs\&#34;</span> <span class="p">|</span> <span class="nb">Get-ScheduledTaskInfo</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 启动/停止任务</span>
+</span></span><span class="line"><span class="cl"><span class="nb">Start-ScheduledTask</span> <span class="n">-TaskName</span> <span class="s2">&#34;NUAA-CU-Auth-Watch&#34;</span> <span class="n">-TaskPath</span> <span class="s2">&#34;\AutoJobs\&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">Stop-ScheduledTask</span> <span class="n">-TaskName</span> <span class="s2">&#34;NUAA-CU-Auth-Watch&#34;</span> <span class="n">-TaskPath</span> <span class="s2">&#34;\AutoJobs\&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 仅卸载计划任务</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-uninstall-task</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="持续监测模式--watch">持续监测模式（<code>--watch</code>）
+</h2><p><code>autoAuth --watch</code> 会让程序常驻运行，周期性检查网络状态，发现断网后自动执行一次完整认证流程：</p>
+<ul>
+<li>先做本地检查：用 <code>netsh wlan show interfaces</code> 读取当前 WIFI 的 SSID，不产生外网流量；不在 <code>ChinaUnicom</code> 上时直接跳过探测。</li>
+<li>按 <code>--ip-interval</code> 读取 WLAN 的 IPv4 地址；IPv4 变化或丢失时立即触发认证检查。</li>
+<li>按 <code>--interval</code> 发起 HTTP 强制门户探测，默认请求 <code>http://www.msftconnecttest.com/connecttest.txt</code>，失败时会再尝试备用端点 <code>http://www.msftncsi.com/ncsi.txt</code>。</li>
+<li>连续探测失败达到 <code>--failures</code> 次才触发认证，避免瞬时丢包误判。</li>
+<li>认证失败后从 <code>--cooldown</code> 秒开始指数退避（最长 1800 秒）；连续认证失败达到 <code>--max-auth-failures</code> 次时发送通知并停止 watch（以成功状态退出，避免任务计划程序自动重启），<code>0</code> 表示不限制。</li>
+<li>同一时间只运行一个 <code>--watch</code> 实例；启用 <code>--notify</code> 后同一轮连续认证失败只在首次发送通知，按 <code>Ctrl+C</code> 可优雅退出。</li>
+</ul>
+<div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>参数</th>
+          <th>默认值</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>--interval</code></td>
+          <td><code>30</code></td>
+          <td>外网探测间隔（秒）</td>
+      </tr>
+      <tr>
+          <td><code>--ip-interval</code></td>
+          <td><code>10</code></td>
+          <td>本地 WIFI/IP 检查间隔（秒），不产生外网流量</td>
+      </tr>
+      <tr>
+          <td><code>--failures</code></td>
+          <td><code>2</code></td>
+          <td>连续探测失败多少次后触发认证</td>
+      </tr>
+      <tr>
+          <td><code>--cooldown</code></td>
+          <td><code>60</code></td>
+          <td>认证失败后的重试等待（秒）</td>
+      </tr>
+      <tr>
+          <td><code>--max-auth-failures</code></td>
+          <td><code>5</code></td>
+          <td>连续认证失败多少次后停止并发送通知，<code>0</code> 表示不限制</td>
+      </tr>
+  </tbody>
+</table></div>
+<p>示例：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="c"># 每 30 秒探测一次，连续 2 次失败后自动认证（默认参数）</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-watch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 自定义监测参数</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-watch</span> <span class="p">-</span><span class="n">-interval</span> <span class="mf">15</span> <span class="p">-</span><span class="n">-failures</span> <span class="mf">3</span> <span class="p">-</span><span class="n">-cooldown</span> <span class="mf">120</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="常用命令">常用命令
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="c"># 执行一次自动认证（使用环境变量、已保存凭据或默认密码参数）</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 未配置环境变量或已保存凭据时，用默认密码派生账号</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="nb">your-password</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 只做环境检查，不提交认证请求</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-dry-run</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 持续监测</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-watch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 指定日志文件</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-log</span><span class="o">-file</span> <span class="n">D:</span><span class="p">\</span><span class="n">logs</span><span class="p">\</span><span class="n">auth</span><span class="p">.</span><span class="py">log</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 保存/删除 Windows 凭据管理器中的账号密码</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-save-credentials</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-delete-credentials</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 查看版本</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-version</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><code>autoAuth</code> 一次完整认证会依次执行：</p>
+<ol>
+<li>解析用户名和密码，缺失则退出（退出码 <code>0x01</code>）；</li>
+<li>探测外网连通性，已可上网则直接退出（退出码 <code>0x00</code>）；</li>
+<li>等待 WIFI 连接到 <code>ChinaUnicom</code>（重试 3 次，间隔 3 秒）；</li>
+<li>读取 WLAN 适配器的 IPv4 地址（排除 <code>169.254.x.x</code> 自动配置地址，重试 3 次，间隔 3 秒）；</li>
+<li>再次探测外网连通性；</li>
+<li>从认证门户抓取 <code>paramStr</code>；</li>
+<li>提交账号密码完成认证，并根据响应判断结果。</li>
 </ol>
-<h2 id="安装python及环境配置">安装python及环境配置
-</h2><ol>
-<li>从<a class="link" href="https://www.python.org/"  target="_blank" rel="noopener"
-    >Python官网</a>下载python安装包（https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe）</li>
-<li>安装python，需要勾选<strong>Add Python.exe to PATH</strong>，然后选择<strong>Install Now</strong>安装</li>
-<li>按<strong>Win+R</strong>启动的运行窗口，输入<strong>cmd</strong>并回车启动命令行窗口</li>
-<li>输入<em>pip install beautifulsoup4</em>并回车安装bs4库（请保证网络畅通）</li>
-</ol>
-<h2 id="配置windows任务计划">配置Windows任务计划
-</h2><h3 id="打开计算机管理并创建任务计划">打开计算机管理并创建任务计划
-</h3><ol>
-<li>在<strong>Windows徽标</strong>处右键</li>
-<li>在右键菜单中选择<strong>计算机管理</strong></li>
-<li>在<strong>计算机管理(本地)-&gt;系统工具-&gt;任务计划程序-&gt;任务计划程序库</strong>处创建<strong>新文件夹</strong> <em>AutoJobs</em></li>
-<li>右键<strong>新建任务</strong></li>
-<li>选择<strong>常规</strong>选项卡，填入<strong>名称</strong> <em>autoAuth</em>，<strong>描述</strong> <em>Nuaa联通校园网ChinaUnicom自动登陆</em>(选填)。<strong>安全选项</strong>选择<strong>不管用户是否登陆都要运行</strong>并勾选<strong>不存储密码</strong></li>
-<li>选择<strong>触发器</strong>选项卡，点击<strong>新建</strong>。在打开的窗口中<strong>开始任务</strong>选择<strong>发生事件时</strong>，<strong>设置</strong>选择<strong>自定义</strong></li>
-<li>点击<strong>新建事件筛选器</strong>，在打开的窗口中选择<strong>XML</strong>选项卡并勾选<strong>手动编辑查询</strong>，在框中填入附录<strong>代码2</strong>（自定义事件筛选器配置）</li>
-<li>选择<strong>操作</strong>选项卡，点击<strong>新建</strong>。在打开的窗口中<strong>操作</strong>选择<strong>启动程序</strong>。在设置中，<strong>程序或脚本</strong>填入<strong>pythonw程序</strong>路径（<em>C:/Users/[YourUserName]/AppData/Local/Programs/Python/Python311/pythonw.exe</em>，[YourUserName]替换为你的用户名，python311替换为你的python版本），<strong>添加参数</strong>填入*-u autoAuth.pyw 密码[未配置默认密码时]*，<strong>起始于</strong>填入<strong>autoAuth脚本</strong>所在目录（<em>C:/AutoJobs</em>）</li>
-<li>选择<strong>条件</strong>选项卡，在电源中<u>取消</u>勾选<strong>只有计算机使用交流电源时才启动此任务</strong></li>
-</ol>
+<p><code>--dry-run</code> 会执行除认证请求以外的全部步骤，用于验证运行环境。</p>
 <p><img src="/p/1a104a/authentication-flow.png"
 	width="2400"
 	height="1440"
-	srcset="/p/1a104a/authentication-flow_hu_47e399dd83f891cb.png 480w, /p/1a104a/authentication-flow_hu_b1ffb8aa3a25c919.png 1024w"
+	srcset="/p/1a104a/authentication-flow_hu_945e4053dd8dee6c.png 480w, /p/1a104a/authentication-flow_hu_db5986acaa5c487.png 1024w"
 	loading="lazy"
 	
-		alt="校园网自动认证流程示意：任务触发、运行脚本、检测网络、获取参数和提交认证"
+		alt="校园网自动认证流程示意：登录自启动常驻监测、WLAN/NCSI 事件触发单次认证，以及互斥锁与失败处理"
 	
 	
 		class="gallery-image" 
@@ -404,474 +764,10 @@
 		data-flex-basis="400px"
 	
 ></p>
-<h2 id="故障排查">故障排查
-</h2><h3 id="错误代码任务计划管理器的上次运行结果">错误代码（任务计划管理器的上次运行结果）
-</h3><ul>
-<li>0x1: 未配置用户名，即未完成1.4和1.5的操作</li>
-<li>0x2 : 未连接到目标WIFI，即触发器误触发，代码2出错</li>
-<li>0x3 : 未获取到IPv4地址，即网络故障</li>
-<li>0x4 : 获取paramStr失败，即联通的登陆方式发生变换，代码1不再适用</li>
-<li>0x5 : 认证失败，即登陆服务器返回不正常</li>
-<li>0x6 : 认证失败，凭据错误</li>
-</ul>
-<h2 id="附录">附录
-</h2><h3 id="代码1">代码1
-</h3><p>完成自动登陆的python代码</p>
+<h2 id="日志">日志
+</h2><p>默认日志路径为 <code>%LOCALAPPDATA%\nuaa-cu-auth\auth.log</code>，目录不存在时会自动创建；可用 <code>--log-file</code> 覆盖。日志以 UTF-8 写入，超过 300 行时只保留最后 300 行，每次启动都会把实际路径打印到控制台并写入日志。</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">  1
-</span><span class="lnt">  2
-</span><span class="lnt">  3
-</span><span class="lnt">  4
-</span><span class="lnt">  5
-</span><span class="lnt">  6
-</span><span class="lnt">  7
-</span><span class="lnt">  8
-</span><span class="lnt">  9
-</span><span class="lnt"> 10
-</span><span class="lnt"> 11
-</span><span class="lnt"> 12
-</span><span class="lnt"> 13
-</span><span class="lnt"> 14
-</span><span class="lnt"> 15
-</span><span class="lnt"> 16
-</span><span class="lnt"> 17
-</span><span class="lnt"> 18
-</span><span class="lnt"> 19
-</span><span class="lnt"> 20
-</span><span class="lnt"> 21
-</span><span class="lnt"> 22
-</span><span class="lnt"> 23
-</span><span class="lnt"> 24
-</span><span class="lnt"> 25
-</span><span class="lnt"> 26
-</span><span class="lnt"> 27
-</span><span class="lnt"> 28
-</span><span class="lnt"> 29
-</span><span class="lnt"> 30
-</span><span class="lnt"> 31
-</span><span class="lnt"> 32
-</span><span class="lnt"> 33
-</span><span class="lnt"> 34
-</span><span class="lnt"> 35
-</span><span class="lnt"> 36
-</span><span class="lnt"> 37
-</span><span class="lnt"> 38
-</span><span class="lnt"> 39
-</span><span class="lnt"> 40
-</span><span class="lnt"> 41
-</span><span class="lnt"> 42
-</span><span class="lnt"> 43
-</span><span class="lnt"> 44
-</span><span class="lnt"> 45
-</span><span class="lnt"> 46
-</span><span class="lnt"> 47
-</span><span class="lnt"> 48
-</span><span class="lnt"> 49
-</span><span class="lnt"> 50
-</span><span class="lnt"> 51
-</span><span class="lnt"> 52
-</span><span class="lnt"> 53
-</span><span class="lnt"> 54
-</span><span class="lnt"> 55
-</span><span class="lnt"> 56
-</span><span class="lnt"> 57
-</span><span class="lnt"> 58
-</span><span class="lnt"> 59
-</span><span class="lnt"> 60
-</span><span class="lnt"> 61
-</span><span class="lnt"> 62
-</span><span class="lnt"> 63
-</span><span class="lnt"> 64
-</span><span class="lnt"> 65
-</span><span class="lnt"> 66
-</span><span class="lnt"> 67
-</span><span class="lnt"> 68
-</span><span class="lnt"> 69
-</span><span class="lnt"> 70
-</span><span class="lnt"> 71
-</span><span class="lnt"> 72
-</span><span class="lnt"> 73
-</span><span class="lnt"> 74
-</span><span class="lnt"> 75
-</span><span class="lnt"> 76
-</span><span class="lnt"> 77
-</span><span class="lnt"> 78
-</span><span class="lnt"> 79
-</span><span class="lnt"> 80
-</span><span class="lnt"> 81
-</span><span class="lnt"> 82
-</span><span class="lnt"> 83
-</span><span class="lnt"> 84
-</span><span class="lnt"> 85
-</span><span class="lnt"> 86
-</span><span class="lnt"> 87
-</span><span class="lnt"> 88
-</span><span class="lnt"> 89
-</span><span class="lnt"> 90
-</span><span class="lnt"> 91
-</span><span class="lnt"> 92
-</span><span class="lnt"> 93
-</span><span class="lnt"> 94
-</span><span class="lnt"> 95
-</span><span class="lnt"> 96
-</span><span class="lnt"> 97
-</span><span class="lnt"> 98
-</span><span class="lnt"> 99
-</span><span class="lnt">100
-</span><span class="lnt">101
-</span><span class="lnt">102
-</span><span class="lnt">103
-</span><span class="lnt">104
-</span><span class="lnt">105
-</span><span class="lnt">106
-</span><span class="lnt">107
-</span><span class="lnt">108
-</span><span class="lnt">109
-</span><span class="lnt">110
-</span><span class="lnt">111
-</span><span class="lnt">112
-</span><span class="lnt">113
-</span><span class="lnt">114
-</span><span class="lnt">115
-</span><span class="lnt">116
-</span><span class="lnt">117
-</span><span class="lnt">118
-</span><span class="lnt">119
-</span><span class="lnt">120
-</span><span class="lnt">121
-</span><span class="lnt">122
-</span><span class="lnt">123
-</span><span class="lnt">124
-</span><span class="lnt">125
-</span><span class="lnt">126
-</span><span class="lnt">127
-</span><span class="lnt">128
-</span><span class="lnt">129
-</span><span class="lnt">130
-</span><span class="lnt">131
-</span><span class="lnt">132
-</span><span class="lnt">133
-</span><span class="lnt">134
-</span><span class="lnt">135
-</span><span class="lnt">136
-</span><span class="lnt">137
-</span><span class="lnt">138
-</span><span class="lnt">139
-</span><span class="lnt">140
-</span><span class="lnt">141
-</span><span class="lnt">142
-</span><span class="lnt">143
-</span><span class="lnt">144
-</span><span class="lnt">145
-</span><span class="lnt">146
-</span><span class="lnt">147
-</span><span class="lnt">148
-</span><span class="lnt">149
-</span><span class="lnt">150
-</span><span class="lnt">151
-</span><span class="lnt">152
-</span><span class="lnt">153
-</span><span class="lnt">154
-</span><span class="lnt">155
-</span><span class="lnt">156
-</span><span class="lnt">157
-</span><span class="lnt">158
-</span><span class="lnt">159
-</span><span class="lnt">160
-</span><span class="lnt">161
-</span><span class="lnt">162
-</span><span class="lnt">163
-</span><span class="lnt">164
-</span><span class="lnt">165
-</span><span class="lnt">166
-</span><span class="lnt">167
-</span><span class="lnt">168
-</span><span class="lnt">169
-</span><span class="lnt">170
-</span><span class="lnt">171
-</span><span class="lnt">172
-</span><span class="lnt">173
-</span><span class="lnt">174
-</span><span class="lnt">175
-</span><span class="lnt">176
-</span><span class="lnt">177
-</span><span class="lnt">178
-</span><span class="lnt">179
-</span><span class="lnt">180
-</span><span class="lnt">181
-</span><span class="lnt">182
-</span><span class="lnt">183
-</span><span class="lnt">184
-</span><span class="lnt">185
-</span><span class="lnt">186
-</span><span class="lnt">187
-</span><span class="lnt">188
-</span><span class="lnt">189
-</span><span class="lnt">190
-</span><span class="lnt">191
-</span><span class="lnt">192
-</span><span class="lnt">193
-</span><span class="lnt">194
-</span><span class="lnt">195
-</span><span class="lnt">196
-</span><span class="lnt">197
-</span><span class="lnt">198
-</span><span class="lnt">199
-</span><span class="lnt">200
-</span><span class="lnt">201
-</span><span class="lnt">202
-</span><span class="lnt">203
-</span><span class="lnt">204
-</span><span class="lnt">205
-</span><span class="lnt">206
-</span><span class="lnt">207
-</span><span class="lnt">208
-</span><span class="lnt">209
-</span><span class="lnt">210
-</span><span class="lnt">211
-</span><span class="lnt">212
-</span><span class="lnt">213
-</span><span class="lnt">214
-</span><span class="lnt">215
-</span><span class="lnt">216
-</span><span class="lnt">217
-</span><span class="lnt">218
-</span><span class="lnt">219
-</span><span class="lnt">220
-</span><span class="lnt">221
-</span><span class="lnt">222
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">subprocess</span>
-</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">requests</span>
-</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">os</span>
-</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">time</span>
-</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">sys</span>
-</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">bs4</span> <span class="kn">import</span> <span class="n">BeautifulSoup</span> <span class="k">as</span> <span class="n">bs</span>
-</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">time</span> <span class="kn">import</span> <span class="n">sleep</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 错误代码</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 0x01 : 未配置用户名</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 0x02 : 未连接到目标WIFI</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 0x03 : 未获取到IPv4地址</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 0x04 : 获取paramStr失败</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 0x05 : 认证失败</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 0x06 : 认证失败，凭据错误</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 默认用户名和密码</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 如果环境变量中设置了ChinaUnicom_WIFI_USERNAME和ChinaUnicom_WIFI_PASSWORD，则使用这些值</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 如果提供未修改的密码，则自动生成用户名</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 如果环境变量中没有设置，则使用默认值</span>
-</span></span><span class="line"><span class="cl"><span class="n">DEF_UserName</span> <span class="o">=</span> <span class="kc">None</span>
-</span></span><span class="line"><span class="cl"><span class="n">DEF_PassWord</span> <span class="o">=</span> <span class="kc">None</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="n">DEF_UserName</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">DEF_PassWord</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="n">USERNAME</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&#34;ChinaUnicom_WIFI_USERNAME&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="n">PASSWORD</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&#34;ChinaUnicom_WIFI_PASSWORD&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="k">else</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="n">USERNAME</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&#34;ChinaUnicom_WIFI_USERNAME&#34;</span><span class="p">,</span> <span class="n">DEF_UserName</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="n">PASSWORD</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&#34;ChinaUnicom_WIFI_PASSWORD&#34;</span><span class="p">,</span> <span class="n">DEF_PassWord</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="n">USERNAME</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">PASSWORD</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="n">USERID</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="kc">None</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">USERID</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">USERNAME</span> <span class="o">=</span> <span class="s2">&#34;02505&#34;</span> <span class="o">+</span> <span class="n">USERID</span>
-</span></span><span class="line"><span class="cl">        <span class="n">PASSWORD</span> <span class="o">=</span> <span class="n">USERID</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 日志文件</span>
-</span></span><span class="line"><span class="cl"><span class="n">LOGFILE</span> <span class="o">=</span> <span class="s2">&#34;auth.log&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">LOG_LIMIT</span> <span class="o">=</span> <span class="mi">300</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 判断日志行数并删除旧日志</span>
-</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">clean_log</span><span class="p">():</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">LOGFILE</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">LOGFILE</span><span class="p">,</span> <span class="s2">&#34;r&#34;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&#34;utf-8&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">log_file</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="n">lines</span> <span class="o">=</span> <span class="n">log_file</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">LOG_LIMIT</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">LOGFILE</span><span class="p">,</span> <span class="s2">&#34;w&#34;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&#34;utf-8&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">log_file</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">                <span class="n">log_file</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="o">-</span><span class="n">LOG_LIMIT</span><span class="p">:])</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 日志记录函数</span>
-</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">logger</span><span class="p">(</span><span class="n">message</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">LOGFILE</span><span class="p">,</span> <span class="s2">&#34;a&#34;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&#34;utf-8&#34;</span><span class="p">)</span> <span class="k">as</span> <span class="n">log_file</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">log_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1"> %H:%M:%S&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="se">\n</span><span class="s2">&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">end_process</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">error_code</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">    <span class="n">logger</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="n">exit</span><span class="p">(</span><span class="n">error_code</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">clean_log</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl"><span class="n">logger</span><span class="p">(</span><span class="s2">&#34;程序启动，开始自动认证流程。&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 检查用户名和密码是否配置</span>
-</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="n">USERNAME</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">PASSWORD</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="n">end_process</span><span class="p">(</span><span class="s2">&#34;未配置用户名或密码，程序退出。&#34;</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 测试网络连接</span>
-</span></span><span class="line"><span class="cl"><span class="n">CHCP_CMD</span> <span class="o">=</span> <span class="s2">&#34;chcp 65001&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">CONNECT_TEST_URL</span> <span class="o">=</span> <span class="s2">&#34;http://www.msftconnecttest.com/connecttest.txt&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">CONNECT_TEST_RESPONSE</span> <span class="o">=</span> <span class="s2">&#34;Microsoft Connect Test&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">ping_test</span><span class="p">():</span>
-</span></span><span class="line"><span class="cl">    <span class="k">try</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">result</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CONNECT_TEST_URL</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">ok</span> <span class="ow">and</span> <span class="n">result</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="n">CONNECT_TEST_RESPONSE</span>
-</span></span><span class="line"><span class="cl">    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">logger</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;网络连接测试失败: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">False</span>
-</span></span><span class="line"><span class="cl">    
-</span></span><span class="line"><span class="cl"><span class="c1"># ------ 检查网络连接 ------</span>
-</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="n">ping_test</span><span class="p">():</span>
-</span></span><span class="line"><span class="cl">    <span class="n">end_process</span><span class="p">(</span><span class="s2">&#34;网络连接正常，无需认证。&#34;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 获取连接的WIFI名称</span>
-</span></span><span class="line"><span class="cl"><span class="n">GET_WIFI_CMD</span> <span class="o">=</span> <span class="s2">&#34;netsh wlan show interfaces&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">GET_WIFI_CMD</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&#34;</span><span class="si">{</span><span class="n">CHCP_CMD</span><span class="si">}</span><span class="s2"> &amp;&amp; </span><span class="si">{</span><span class="n">GET_WIFI_CMD</span><span class="si">}</span><span class="s2">&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">ATTR_WIFI_KEYWORD</span> <span class="o">=</span> <span class="s2">&#34;SSID&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">get_current_wifi</span><span class="p">():</span>
-</span></span><span class="line"><span class="cl">    <span class="k">try</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">GET_WIFI_CMD</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="kc">None</span>
-</span></span><span class="line"><span class="cl">        <span class="n">output</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">stdout</span>
-</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">output</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
-</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="n">ATTR_WIFI_KEYWORD</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">                <span class="k">return</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&#34;:&#34;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">logger</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;无法获取WiFi名称: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">None</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 检查当前连接的WIFI是否为目标WIFI</span>
-</span></span><span class="line"><span class="cl"><span class="n">DST_WIFI</span> <span class="o">=</span> <span class="s2">&#34;ChinaUnicom&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">RETRY_TIME</span> <span class="o">=</span> <span class="mi">3</span>
-</span></span><span class="line"><span class="cl"><span class="n">RETRY_COUNT</span> <span class="o">=</span> <span class="mi">3</span>
-</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">check_wifi</span><span class="p">():</span>
-</span></span><span class="line"><span class="cl">    <span class="n">current_wifi</span> <span class="o">=</span> <span class="n">get_current_wifi</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">current_wifi</span> <span class="o">!=</span> <span class="n">DST_WIFI</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">logger</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;当前WiFi SSID: </span><span class="si">{</span><span class="n">current_wifi</span><span class="si">}</span><span class="s2">. 等待连接到 </span><span class="si">{</span><span class="n">DST_WIFI</span><span class="si">}</span><span class="s2">...&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">False</span>
-</span></span><span class="line"><span class="cl">    <span class="n">logger</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;已连接到 </span><span class="si">{</span><span class="n">DST_WIFI</span><span class="si">}</span><span class="s2">.&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">True</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># ------ 等待连接到目标WIFI ------</span>
-</span></span><span class="line"><span class="cl"><span class="k">while</span> <span class="ow">not</span> <span class="n">check_wifi</span><span class="p">():</span>
-</span></span><span class="line"><span class="cl">    <span class="n">sleep</span><span class="p">(</span><span class="n">RETRY_TIME</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="n">RETRY_COUNT</span> <span class="o">-=</span> <span class="mi">1</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">RETRY_COUNT</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">end_process</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;未连接到目标WIFI </span><span class="si">{</span><span class="n">DST_WIFI</span><span class="si">}</span><span class="s2">，请检查网络设置。&#34;</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 获取当前IPv4地址</span>
-</span></span><span class="line"><span class="cl"><span class="n">GET_IP_CMD</span> <span class="o">=</span> <span class="s2">&#34;ipconfig&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">GET_IP_CMD</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&#34;</span><span class="si">{</span><span class="n">CHCP_CMD</span><span class="si">}</span><span class="s2"> &amp;&amp; </span><span class="si">{</span><span class="n">GET_IP_CMD</span><span class="si">}</span><span class="s2">&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">DST_ADAPTERS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&#34;无线局域网适配器 WLAN&#34;</span><span class="p">,</span> <span class="s2">&#34;Wireless LAN adapter WLAN&#34;</span><span class="p">]</span>
-</span></span><span class="line"><span class="cl"><span class="n">END_KEYWORD</span> <span class="o">=</span> <span class="s2">&#34;适配器&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">ATTR_IPV4_KEYWORD</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&#34;IPv4 地址&#34;</span><span class="p">,</span> <span class="s2">&#34;IPv4 Address&#34;</span><span class="p">]</span>
-</span></span><span class="line"><span class="cl"><span class="n">RETRY_TIME2</span> <span class="o">=</span> <span class="mi">3</span>
-</span></span><span class="line"><span class="cl"><span class="n">RETRY_COUNT2</span> <span class="o">=</span> <span class="mi">3</span>
-</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">get_wifi_ip</span><span class="p">():</span>
-</span></span><span class="line"><span class="cl">    <span class="k">try</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">GET_IP_CMD</span><span class="p">,</span> <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="kc">None</span>
-</span></span><span class="line"><span class="cl">        <span class="n">output</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">stdout</span>
-</span></span><span class="line"><span class="cl">        <span class="n">lines</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">        <span class="n">wlan_section</span> <span class="o">=</span> <span class="kc">False</span>
-</span></span><span class="line"><span class="cl">        
-</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">adapter</span> <span class="ow">in</span> <span class="n">line</span> <span class="k">for</span> <span class="n">adapter</span> <span class="ow">in</span> <span class="n">DST_ADAPTERS</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">                <span class="n">wlan_section</span> <span class="o">=</span> <span class="kc">True</span>
-</span></span><span class="line"><span class="cl">                <span class="k">continue</span>
-</span></span><span class="line"><span class="cl">            <span class="k">elif</span> <span class="n">END_KEYWORD</span> <span class="ow">in</span> <span class="n">line</span> <span class="ow">and</span> <span class="n">wlan_section</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">                <span class="k">break</span>
-</span></span><span class="line"><span class="cl">            <span class="k">elif</span> <span class="n">wlan_section</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">keyword</span> <span class="ow">in</span> <span class="n">line</span> <span class="k">for</span> <span class="n">keyword</span> <span class="ow">in</span> <span class="n">ATTR_IPV4_KEYWORD</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">                <span class="n">ip</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&#34;:&#34;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">                <span class="k">return</span> <span class="n">ip</span>
-</span></span><span class="line"><span class="cl">    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">logger</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;无法获取IPv4地址: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="kc">None</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># ------ 获取当前IPv4地址 ------</span>
-</span></span><span class="line"><span class="cl"><span class="n">CRT_IP</span> <span class="o">=</span> <span class="n">get_wifi_ip</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl"><span class="k">while</span> <span class="ow">not</span> <span class="n">CRT_IP</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="n">logger</span><span class="p">(</span><span class="s2">&#34;无法获取当前IPv4地址, 正在重试...&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="n">sleep</span><span class="p">(</span><span class="n">RETRY_TIME2</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="n">CRT_IP</span> <span class="o">=</span> <span class="n">get_wifi_ip</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">    <span class="n">RETRY_COUNT2</span> <span class="o">-=</span> <span class="mi">1</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">RETRY_COUNT2</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">end_process</span><span class="p">(</span><span class="s2">&#34;未获取到IPv4地址, 请检查网络设置。&#34;</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">logger</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;当前IPv4地址: </span><span class="si">{</span><span class="n">CRT_IP</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># ------ 再次检查网络连接 ------</span>
-</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="n">ping_test</span><span class="p">():</span>
-</span></span><span class="line"><span class="cl">    <span class="n">end_process</span><span class="p">(</span><span class="s2">&#34;网络连接正常，无需认证。&#34;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 获取连接所需的参数</span>
-</span></span><span class="line"><span class="cl"><span class="n">BASE_URL</span> <span class="o">=</span> <span class="s2">&#34;http://58.240.51.118&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">PAGE_URL</span> <span class="o">=</span> <span class="n">BASE_URL</span> <span class="o">+</span> <span class="s2">&#34;/?wlanuserip=&#34;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">CRT_IP</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&#34;&amp;basname=&amp;ssid=school&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">get_paramStr</span><span class="p">():</span>
-</span></span><span class="line"><span class="cl">    <span class="c1"># 主页面</span>
-</span></span><span class="line"><span class="cl">    <span class="n">page_info</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">&#34;GET&#34;</span><span class="p">,</span> <span class="n">PAGE_URL</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">page_info</span><span class="o">.</span><span class="n">status_code</span> <span class="o">!=</span> <span class="mi">200</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">None</span>
-</span></span><span class="line"><span class="cl">    <span class="n">page_context</span> <span class="o">=</span> <span class="n">page_info</span><span class="o">.</span><span class="n">text</span>
-</span></span><span class="line"><span class="cl">    <span class="n">soup</span> <span class="o">=</span> <span class="n">bs</span><span class="p">(</span><span class="n">page_context</span><span class="p">,</span> <span class="s2">&#34;html.parser&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="n">main_frame</span> <span class="o">=</span> <span class="n">soup</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&#34;frame&#34;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;mainFrame&#34;</span><span class="p">})</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="ow">not</span> <span class="n">main_frame</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">None</span>
-</span></span><span class="line"><span class="cl">    <span class="n">frame_src</span> <span class="o">=</span> <span class="n">main_frame</span><span class="p">[</span><span class="s2">&#34;src&#34;</span><span class="p">]</span>   <span class="c1"># type: ignore</span>
-</span></span><span class="line"><span class="cl">    <span class="c1"># 子页面</span>
-</span></span><span class="line"><span class="cl">    <span class="n">frame_url</span> <span class="o">=</span> <span class="n">BASE_URL</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">frame_src</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="n">page_info2</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">&#34;GET&#34;</span><span class="p">,</span> <span class="n">frame_url</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">page_info2</span><span class="o">.</span><span class="n">status_code</span> <span class="o">!=</span> <span class="mi">200</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="kc">None</span>
-</span></span><span class="line"><span class="cl">    <span class="n">page_context2</span> <span class="o">=</span> <span class="n">page_info2</span><span class="o">.</span><span class="n">text</span>
-</span></span><span class="line"><span class="cl">    <span class="n">soup2</span> <span class="o">=</span> <span class="n">bs</span><span class="p">(</span><span class="n">page_context2</span><span class="p">,</span> <span class="s2">&#34;html.parser&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="n">paramStr_input</span> <span class="o">=</span> <span class="n">soup2</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&#34;input&#34;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&#34;name&#34;</span><span class="p">:</span> <span class="s2">&#34;paramStr&#34;</span><span class="p">})</span>
-</span></span><span class="line"><span class="cl">    <span class="n">paramStr</span> <span class="o">=</span> <span class="n">paramStr_input</span><span class="p">[</span><span class="s2">&#34;value&#34;</span><span class="p">]</span>  <span class="c1"># type: ignore</span>
-</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">paramStr</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 自动认证</span>
-</span></span><span class="line"><span class="cl"><span class="n">PROVINCE</span> <span class="o">=</span> <span class="s2">&#34;wlan.js.chinaunicom.cn&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">GDYH</span> <span class="o">=</span> <span class="s2">&#34;prov&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">URL</span> <span class="o">=</span> <span class="n">BASE_URL</span> <span class="o">+</span> <span class="s2">&#34;/authServlet&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">SUCCESS_KEYWORD</span> <span class="o">=</span> <span class="s2">&#34;本次上网时长：&#34;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># ------- 自动认证 --------</span>
-</span></span><span class="line"><span class="cl"><span class="k">try</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="n">paramStr</span> <span class="o">=</span> <span class="n">get_paramStr</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">paramStr</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&#34;无法从页面获取paramStr。&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="n">end_process</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;获取paramStr失败: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">FORM_DATA</span> <span class="o">=</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="s2">&#34;province&#34;</span><span class="p">:</span> <span class="n">PROVINCE</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="s2">&#34;paramStr&#34;</span><span class="p">:</span> <span class="n">paramStr</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="s2">&#34;gdyh&#34;</span><span class="p">:</span> <span class="n">GDYH</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="s2">&#34;shortname&#34;</span><span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="s2">&#34;UserName&#34;</span><span class="p">:</span> <span class="n">USERNAME</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="s2">&#34;PassWord&#34;</span><span class="p">:</span> <span class="n">PASSWORD</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">&#34;POST&#34;</span><span class="p">,</span> <span class="n">URL</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">FORM_DATA</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="n">logger</span><span class="p">(</span><span class="s2">&#34;收到响应，正在检查认证结果...&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="ow">not</span> <span class="n">SUCCESS_KEYWORD</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">end_process</span><span class="p">(</span><span class="s2">&#34;认证失败，请检查您的凭据。&#34;</span><span class="p">,</span> <span class="mh">0x06</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="k">else</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="n">end_process</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;认证失败，状态码: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">,</span> <span class="mh">0x05</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">logger</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;认证成功，已完成自动认证。用户名: </span><span class="si">{</span><span class="n">USERNAME</span><span class="si">}</span><span class="s2">, IPv4地址: </span><span class="si">{</span><span class="n">CRT_IP</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1"># 防止连续多次触发</span>
-</span></span><span class="line"><span class="cl"><span class="n">sleep</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">logger</span><span class="p">(</span><span class="s2">&#34;程序结束，等待下次触发。&#34;</span><span class="p">)</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><h3 id="代码2">代码2
-</h3><p>自定义事件筛选器配置（二选一，推荐使用ActiveHttpProbeFailedHotspotDetected触发）</p>
-<h4 id="连接wifichinaunicom时触发不推荐">连接WIFI(ChinaUnicom)时触发（不推荐）
-</h4><div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
 </span><span class="lnt">3
@@ -882,48 +778,99 @@
 </span><span class="lnt">8
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;QueryList&gt;</span>
-</span></span><span class="line"><span class="cl">	<span class="nt">&lt;Query</span> <span class="na">Id=</span><span class="s">&#34;0&#34;</span> <span class="na">Path=</span><span class="s">&#34;Microsoft-Windows-WLAN-AutoConfig/Operational&#34;</span><span class="nt">&gt;</span>
-</span></span><span class="line"><span class="cl">	<span class="nt">&lt;Select</span> <span class="na">Path=</span><span class="s">&#34;Microsoft-Windows-WLAN-AutoConfig/Operational&#34;</span><span class="nt">&gt;</span>
-</span></span><span class="line"><span class="cl">		*[System[(EventID=11005)]] and
-</span></span><span class="line"><span class="cl">		*[EventData[Data[@Name=&#39;SSID&#39;]=&#39;ChinaUnicom&#39;]]
-</span></span><span class="line"><span class="cl">	<span class="nt">&lt;/Select&gt;</span>
-</span></span><span class="line"><span class="cl">	<span class="nt">&lt;/Query&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;/QueryList&gt;</span>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="c"># 查看最后 50 行</span>
+</span></span><span class="line"><span class="cl"><span class="nb">Get-Content</span> <span class="s2">&#34;</span><span class="nv">$env:LOCALAPPDATA</span><span class="s2">\nuaa-cu-auth\auth.log&#34;</span> <span class="n">-Tail</span> <span class="mf">50</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 实时跟踪日志（Ctrl+C 退出）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">Get-Content</span> <span class="s2">&#34;</span><span class="nv">$env:LOCALAPPDATA</span><span class="s2">\nuaa-cu-auth\auth.log&#34;</span> <span class="n">-Wait</span> <span class="n">-Tail</span> <span class="mf">50</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 打开日志所在目录</span>
+</span></span><span class="line"><span class="cl"><span class="n">explorer</span> <span class="s2">&#34;</span><span class="nv">$env:LOCALAPPDATA</span><span class="s2">\nuaa-cu-auth&#34;</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><h4 id="检测到需要网页认证的热点activehttpprobefailedhotspotdetected时触发推荐">检测到需要网页认证的热点(ActiveHttpProbeFailedHotspotDetected)时触发（推荐）
-</h4><div class="highlight"><div class="chroma">
+</div><p>使用 <code>--log-file</code> 指定过日志路径时，将命令中的路径替换为对应文件。日志路径是绝对路径，不随当前工作目录变化，任务计划程序无需再设置“起始于”。写入日志失败不会影响认证主流程；若任务以 SYSTEM 账户运行，<code>%LOCALAPPDATA%</code> 可能不是预期的用户目录，建议显式指定 <code>--log-file C:\ProgramData\nuaa-cu-auth\auth.log</code>。</p>
+<h2 id="故障排查">故障排查
+</h2><h3 id="退出码">退出码
+</h3><div class="table-wrapper"><table>
+  <thead>
+      <tr>
+          <th>退出码</th>
+          <th>含义</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>0x00</code></td>
+          <td>认证成功，或无需认证</td>
+      </tr>
+      <tr>
+          <td><code>0x01</code></td>
+          <td>未配置用户名或密码</td>
+      </tr>
+      <tr>
+          <td><code>0x02</code></td>
+          <td>未连接到目标 WIFI</td>
+      </tr>
+      <tr>
+          <td><code>0x03</code></td>
+          <td>未获取到 IPv4 地址</td>
+      </tr>
+      <tr>
+          <td><code>0x04</code></td>
+          <td>获取 <code>paramStr</code> 失败</td>
+      </tr>
+      <tr>
+          <td><code>0x05</code></td>
+          <td>认证请求失败</td>
+      </tr>
+      <tr>
+          <td><code>0x06</code></td>
+          <td>认证失败，凭据错误</td>
+      </tr>
+  </tbody>
+</table></div>
+<h3 id="常见问题">常见问题
+</h3><ul>
+<li><code>0x01</code>：尚未保存凭据、未设置环境变量，也没有传入默认密码参数，执行 <code>autoAuth --save-credentials</code> 或 <code>autoAuth --setup --notify</code> 后重试。</li>
+<li><code>0x02</code> / <code>0x03</code>：当前未连接 <code>ChinaUnicom</code> 或未获取到 WLAN 的 IPv4 地址，检查无线网络连接；事件任务误触发时也会因未连接目标 WIFI 而退出。</li>
+<li><code>0x04</code>：认证门户页面结构变化或网络异常，先查看日志确认门户请求状态。</li>
+<li><code>0x05</code>：认证请求失败，检查网络后重试。</li>
+<li><code>0x06</code>：凭据错误，重新执行 <code>autoAuth --save-credentials</code> 更新账号密码。</li>
+<li>自启动任务异常时，可运行 <code>Get-ScheduledTask -TaskName &quot;NUAA-CU-Auth-Watch&quot; -TaskPath &quot;\AutoJobs\&quot; | Get-ScheduledTaskInfo</code> 查看状态与上次退出码，并查看日志确认原因。</li>
+<li>认证持续失败时，<code>--watch</code> 会按 <code>--cooldown</code> 指数退避重试；连续失败达到 <code>--max-auth-failures</code> 后发送通知并停止自动重试，修改账号密码后重新启动任务。</li>
+</ul>
+<h2 id="卸载">卸载
+</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
 </span><span class="lnt">3
 </span><span class="lnt">4
 </span><span class="lnt">5
-</span><span class="lnt">6
-</span><span class="lnt">7
-</span><span class="lnt">8
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;QueryList&gt;</span>
-</span></span><span class="line"><span class="cl">	<span class="nt">&lt;Query</span> <span class="na">Id=</span><span class="s">&#34;0&#34;</span> <span class="na">Path=</span><span class="s">&#34;Microsoft-Windows-NCSI/Operational&#34;</span><span class="nt">&gt;</span>
-</span></span><span class="line"><span class="cl">	<span class="nt">&lt;Select</span> <span class="na">Path=</span><span class="s">&#34;Microsoft-Windows-NCSI/Operational&#34;</span><span class="nt">&gt;</span>
-</span></span><span class="line"><span class="cl">		*[System[(EventID=4042)]] and
-</span></span><span class="line"><span class="cl">		*[EventData[Data[@Name=&#39;CapabilityChangeReason&#39;]=7]]
-</span></span><span class="line"><span class="cl">	<span class="nt">&lt;/Select&gt;</span>
-</span></span><span class="line"><span class="cl">	<span class="nt">&lt;/Query&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;/QueryList&gt;</span>
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="c"># 移除计划任务并删除已保存的凭据</span>
+</span></span><span class="line"><span class="cl"><span class="n">autoAuth</span> <span class="p">-</span><span class="n">-uninstall</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 卸载 autoAuth 命令</span>
+</span></span><span class="line"><span class="cl"><span class="n">uv</span> <span class="n">tool</span> <span class="n">uninstall</span> <span class="nb">nuaa-cu</span><span class="n">-auth</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><h5 id="activehttpprobefailedhotspotdetected">ActiveHttpProbeFailedHotspotDetected
-</h5><p>HTTP 探测无法穿越热点或强制验证门户。 This is typically determined when an HTTP response 200 is received, but the response payload doesn’t contain the text file connecttest.txt. 或者，可能会收到非 200 HTTP 状态代码（如 302 或 304）。
-处理无法建立无线连接的问题时，通常会观察到此状态代码。 通过数据包捕获进行验证。 用户可能需要对热点进行身份验证，或者可能需要修改热点配置。</p>
+</div><p>只移除计划任务可执行 <code>autoAuth --uninstall-task</code>，只删除已保存凭据可执行 <code>autoAuth --delete-credentials</code>。</p>
 
 </section>
 
 
     <footer class="article-footer">
     
+    <section class="article-tags">
+        
+            <a href="/tags/windows/">Windows</a>
+        
+            <a href="/tags/python/">Python</a>
+        
+    </section>
+
 
     
     <section class="article-copyright">
@@ -947,7 +894,7 @@
 
 
         <span>
-            最后更新于 2026-11-14 18:23 &#43;0800
+            最后更新于 2026-12-22 21:58 &#43;0800
         </span>
     </section></footer>
 

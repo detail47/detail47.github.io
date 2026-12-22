@@ -7,7 +7,7 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>Detail</copyright>
-        <lastBuildDate>Sun, 15 Nov 2026 00:41:53 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Tue, 22 Dec 2026 21:58:28 +0800</lastBuildDate><atom:link href="https://blog.detail.eu.org/tags/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>最优化</title>
         <link>https://blog.detail.eu.org/tags/%E6%9C%80%E4%BC%98%E5%8C%96/</link>
         <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
@@ -45,6 +45,22 @@
         <pubDate>Tue, 10 Feb 2026 00:00:00 +0000</pubDate>
         
         <guid>https://blog.detail.eu.org/tags/matlab/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Python</title>
+        <link>https://blog.detail.eu.org/tags/python/</link>
+        <pubDate>Sun, 31 Aug 2025 00:00:00 +0000</pubDate>
+        
+        <guid>https://blog.detail.eu.org/tags/python/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Windows</title>
+        <link>https://blog.detail.eu.org/tags/windows/</link>
+        <pubDate>Sun, 31 Aug 2025 00:00:00 +0000</pubDate>
+        
+        <guid>https://blog.detail.eu.org/tags/windows/</guid>
         <description></description>
         </item>
         <item>

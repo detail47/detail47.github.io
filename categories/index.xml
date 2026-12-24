@@ -32,14 +32,6 @@
         <description>&lt;img src="https://blog.detail.eu.org/categories/sar/SAR.jpg" alt="Featured image of post SAR" /&gt;</description>
         </item>
         <item>
-        <title>技巧</title>
-        <link>https://blog.detail.eu.org/categories/skill/</link>
-        <pubDate>Sun, 31 Aug 2025 00:00:00 +0000</pubDate>
-        
-        <guid>https://blog.detail.eu.org/categories/skill/</guid>
-        <description>&lt;img src="https://blog.detail.eu.org/categories/skill/skill.jpg" alt="Featured image of post 技巧" /&gt;</description>
-        </item>
-        <item>
         <title>通信</title>
         <link>https://blog.detail.eu.org/categories/communication/</link>
         <pubDate>Sat, 17 May 2025 00:00:00 +0000</pubDate>
@@ -54,6 +46,14 @@
         
         <guid>https://blog.detail.eu.org/categories/coding/</guid>
         <description>&lt;img src="https://blog.detail.eu.org/categories/coding/matlab.jpg" alt="Featured image of post 编程" /&gt;</description>
+        </item>
+        <item>
+        <title>技巧</title>
+        <link>https://blog.detail.eu.org/categories/skill/</link>
+        <pubDate>Thu, 22 Feb 2024 00:00:00 +0000</pubDate>
+        
+        <guid>https://blog.detail.eu.org/categories/skill/</guid>
+        <description>&lt;img src="https://blog.detail.eu.org/categories/skill/skill.jpg" alt="Featured image of post 技巧" /&gt;</description>
         </item>
         
     </channel>
